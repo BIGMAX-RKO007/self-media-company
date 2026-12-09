@@ -13,6 +13,8 @@ created_date: 2026-12-09
 
 # Subtask 03: 流量获取与CAC经济模型
 
+> 承接自 [[Task-2026-001_Market_Research|Task-2026-001]] · #subtask #traffic #cac #marketing
+
 ## 1. 核心目标
 由 `[[200_Traffic_Buying_Group|200 流量投放与买量群]]` 负责，针对 `[[subtask_01_trend_scanning|Subtask 01]]` 中的多方向赛道，评估自然流量获取难度与付费买量（Paid Acquisition）的真实获客成本（CAC），建立流量漏斗模型。
 

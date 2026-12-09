@@ -13,6 +13,8 @@ created_date: 2026-12-09
 
 # Subtask 04: 变现路径与LTV单元模型
 
+> 承接自 [[Task-2026-001_Market_Research|Task-2026-001]] · #subtask #monetization #ltv #ecommerce
+
 ## 1. 核心目标
 由 `[[500_Monetization_Ecommerce|500 变现与电商运营部]]` 负责，结合 `[[subtask_03_traffic_cac|Subtask 03]]` 提供的 CAC 数据，对多方向候选赛道进行生命周期价值（LTV）测算与投资回报比（ROI）评估，确保 LTV / CAC > 3。
 

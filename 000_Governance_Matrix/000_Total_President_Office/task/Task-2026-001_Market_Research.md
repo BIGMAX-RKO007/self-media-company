@@ -20,6 +20,8 @@ target_completion: 2026-12-23
 
 # Task-2026-001: 全球商业测试平台与低CAC高LTV业务模式情报调研
 
+> #task #market-research #ltv-cac #global-trends #mvp
+
 ## 1. 任务背景与目标
 本项目旨在摆脱传统单一、高获客成本（High-CAC）的业务模式，通过全面扫描全球市场（北美、拉美、东南亚、欧洲等）的低成本、短周期、高生命周期价值（High-LTV）的新兴商业形态与AI自动化平台，为矩阵化自媒体公司提供多方向的 MVP（最小可行性产品）测试候选。
 

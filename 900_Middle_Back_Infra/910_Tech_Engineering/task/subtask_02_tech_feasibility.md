@@ -13,6 +13,8 @@ created_date: 2026-12-09
 
 # Subtask 02: 技术架构与MVP成本评估
 
+> 承接自 [[Task-2026-001_Market_Research|Task-2026-001]] · #subtask #engineering #mvp
+
 ## 1. 核心目标
 由 `[[910_Tech_Engineering|910 技术工程部]]` 针对 `[[subtask_01_trend_scanning|Subtask 01]]` 提出的多方向备选赛道（方向A~D），评估其技术可行性、MVP（最小可行性产品）研发周期、云端基础设施成本及自动化支撑能力。
 

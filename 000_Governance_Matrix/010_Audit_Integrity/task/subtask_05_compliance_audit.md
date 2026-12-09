@@ -13,6 +13,8 @@ created_date: 2026-12-09
 
 # Subtask 05: 合规、版权与出海风险审计
 
+> 承接自 [[Task-2026-001_Market_Research|Task-2026-001]] · #subtask #compliance #audit #risk
+
 ## 1. 核心目标
 由 `[[010_Audit_Integrity|010 审计与合规部]]` 负责，针对 `[[Task-2026-001_Market_Research|Task-2026-001]]` 中的多方向赛道进行合规性审查、知识产权风险评估、数据安全（GDPR / CCPA）及海外平台封号预警。
 
