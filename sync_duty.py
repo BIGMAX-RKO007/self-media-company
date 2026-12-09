@@ -121,7 +121,7 @@ def update_duty_files(bp_path):
         print(f"[OK] Synchronized duty file for {code} -> {duty_path}")
 
 if __name__ == '__main__':
-    bp = 'project/department_hierarchy_blueprint.md'
+    bp = 'department_hierarchy_blueprint.md'
     if os.path.exists(bp):
         update_duty_files(bp)
     else:
