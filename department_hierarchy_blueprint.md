@@ -13,45 +13,62 @@
 
 ---
 
-## 第一章：帝国全景组织上下级与交付关系总览图（Mermaid 架构图）
+## 第一章：帝国全景组织上下级与交付关系总览图（Mermaid 架构图 v1.1.0）
+
+> **架构说明**：本图全面展示集团三层企业架构（治理与统筹层、前台核心业务与流量战区、中后台基建与资本战区），完整涵盖所有 **17个标准化部门** 及其核心上下级汇报与跨战区协同交付流。
 
 ```mermaid
 graph TD
     %% 董事会与最高统筹
     Board["董事会 / 资本方"] --> CEO["000 总裁办与战略管理中心"]
-    
-    %% 独立风控直属总裁办
-    CEO --> Audit["010 内审与廉政部"]
-    CEO --> Crisis["020 品牌公关危机部"]
-    CEO --> Mod["030 内容审核安全部"]
-    CEO --> Sec["040 数据安全与隐私部"]
-    
-    %% 前台战区与支撑
-    CEO --> Intel["100 数字情报AI中台"]
-    CEO --> Tech["910 技术与平台工程中心"]
-    CEO --> HR["920 人力资源OD中心"]
-    CEO --> Finance["930 财务与税务统筹中心"]
-    CEO --> Capital["940 战略投资与资本运作部"]
-    
-    Intel --> Content["300 内容创意工厂"]
-    Tech --> Content
-    HR --> Content
-    
-    Content --> Mod
-    Mod --> Traffic["200 流量投放事业群"]
-    
-    Traffic --> Persona["400 IP人设工程组"]
-    Persona --> Private["600 私域运营事业群"]
-    
-    Supply["800 供应链交付群"] --> Ecom["500 商业变现与电商事业群"]
-    Traffic --> Ecom
-    
-    Global["700 海外出海事业群"] --> Supply
-    
+
+    subgraph Gov ["第一层：治理与统筹层 (000 - 040)"]
+        CEO --> Audit["010 内审与廉政部"]
+        CEO --> Crisis["020 品牌公关危机部"]
+        CEO --> Mod["030 内容审核安全部"]
+        CEO --> Sec["040 数据安全与隐私部"]
+    end
+
+    subgraph Front ["第二层：前台核心业务与流量战区 (100 - 800)"]
+        CEO --> Intel["100 数字情报与AI中台"]
+        CEO --> Traffic["200 流量与投放事业群"]
+        CEO --> Content["300 内容研发与创意工厂"]
+        CEO --> Persona["400 IP孵化与人设工程群"]
+        CEO --> Ecom["500 商业变现与电商事业群"]
+        CEO --> Private["600 私域与用户运营事业群"]
+        CEO --> Global["700 海外生态与全球化运营群"]
+        CEO --> Supply["800 供应链与全链路交付群"]
+
+        %% 前台内部核心协作流
+        Intel -->|选题池| Content
+        Content -->|待审脚本| Mod
+        Mod -->|合规放行| Traffic
+        Traffic -->|精准流量| Ecom
+        Persona -->|IP商务白名单| Ecom
+        Supply -->|货盘/履约| Ecom
+        Supply -->|海外货盘| Global
+        Traffic -->|私域引流| Private
+    end
+
+    subgraph Infra ["第三层：中后台基建与资本战区 (910 - 940)"]
+        CEO --> Tech["910 技术与平台工程中心"]
+        CEO --> HR["920 人力资源与OD中心"]
+        CEO --> Finance["930 财务与税务统筹中心"]
+        CEO --> Capital["940 战略投资与资本运作部"]
+
+        %% 中后台对全集团的赋能与协同
+        Tech -.->|防封系统/BI| Intel
+        Tech -.->|底层工具链| Content
+        HR -.->|绩效/期权| Front
+        Finance -.->|预算/回款| Ecom
+        Finance -.->|外汇结算| Global
+        Capital -.->|投资并购| Board
+    end
+
     style CEO fill:#f9f,stroke:#333,stroke-width:2px
-    style Content fill:#bbf,stroke:#333,stroke-width:1px
-    style Traffic fill:#bfb,stroke:#333,stroke-width:1px
-    style Ecom fill:#ff9,stroke:#333,stroke-width:1px
+    style Gov fill:#fcf,stroke:#333,stroke-width:1px
+    style Front fill:#eff,stroke:#333,stroke-width:1px
+    style Infra fill:#ffe,stroke:#333,stroke-width:1px
 ```
 
 ---
