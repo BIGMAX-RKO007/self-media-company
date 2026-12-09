@@ -1,5 +1,6 @@
 ---
 id: subtask-04
+title: 变现路径与LTV单元模型
 parent_task: "[[Task-2026-001_Market_Research|Task-2026-001]]"
 department: "[[500_Monetization_Ecommerce|500 变现与电商运营部]]"
 status: pending

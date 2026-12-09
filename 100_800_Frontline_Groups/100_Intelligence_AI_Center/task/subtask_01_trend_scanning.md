@@ -1,5 +1,6 @@
 ---
 id: subtask-01
+title: 全球趋势扫描与多方向商业模式初筛
 parent_task: "[[Task-2026-001_Market_Research|Task-2026-001]]"
 department: "[[100_Intelligence_AI_Center|100 情报与AI中台]]"
 status: in-progress

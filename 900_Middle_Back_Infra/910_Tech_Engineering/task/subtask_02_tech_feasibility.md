@@ -1,5 +1,6 @@
 ---
 id: subtask-02
+title: 技术架构与MVP成本评估
 parent_task: "[[Task-2026-001_Market_Research|Task-2026-001]]"
 department: "[[910_Tech_Engineering|910 技术工程部]]"
 status: pending

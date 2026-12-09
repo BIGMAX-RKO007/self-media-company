@@ -1,5 +1,6 @@
 ---
 id: subtask-05
+title: 合规、版权与出海风险审计
 parent_task: "[[Task-2026-001_Market_Research|Task-2026-001]]"
 department: "[[010_Audit_Integrity|010 审计与合规部]]"
 status: pending
