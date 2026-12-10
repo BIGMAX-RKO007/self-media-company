@@ -4,12 +4,12 @@ import html
 import re
 
 FILES = [
-    r"C:\Users\FX\project\000_Governance_Matrix\000_Total_President_Office\task\Task-2026-001_Market_Research.md",
-    r"C:\Users\FX\project\000_Governance_Matrix\010_Audit_Integrity\task\subtask_05_compliance_audit.md",
-    r"C:\Users\FX\project\100_800_Frontline_Groups\100_Intelligence_AI_Center\task\subtask_01_trend_scanning.md",
-    r"C:\Users\FX\project\100_800_Frontline_Groups\200_Traffic_Buying_Group\task\subtask_03_traffic_cac.md",
-    r"C:\Users\FX\project\100_800_Frontline_Groups\500_Monetization_Ecommerce\task\subtask_04_monetization_ltv.md",
-    r"C:\Users\FX\project\900_Middle_Back_Infra\910_Tech_Engineering\task\subtask_02_tech_feasibility.md",
+    r"C:\Users\FX\project\000_治理矩阵\000_总裁办\任务\Task-2026-001_市场调研.md",
+    r"C:\Users\FX\project\000_治理矩阵\010_审计与合规部\任务\subtask_05_合规审计.md",
+    r"C:\Users\FX\project\100_800_前线业务群\100_情报与AI中台\任务\subtask_01_全球趋势扫描.md",
+    r"C:\Users\FX\project\100_800_前线业务群\200_流量投放与买量群\任务\subtask_03_流量与CAC.md",
+    r"C:\Users\FX\project\100_800_前线业务群\500_变现与电商运营部\任务\subtask_04_变现与LTV.md",
+    r"C:\Users\FX\project\900_中后台基础设施\910_技术工程部\任务\subtask_02_技术可行性.md",
 ]
 
 
@@ -159,5 +159,5 @@ doc = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-open(r"C:\Users\FX\project\task_preview.html", "w", encoding="utf-8").write(doc)
-print("OK: task_preview.html generated")
+open(r"C:\Users\FX\project\任务文档预览.html", "w", encoding="utf-8").write(doc)
+print("OK: 任务文档预览.html generated")
