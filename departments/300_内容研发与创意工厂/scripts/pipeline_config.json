@@ -1,0 +1,15 @@
+{
+  "pipeline_name": "subtitle_translation_v1",
+  "engine": "llama.cpp",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model_id": "NVIDIA-Nemotron-3.5-Bolt-E4B-Q8_0.gguf",
+  "fallback_model_id": "gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+  "fallback_endpoint": "http://127.0.0.1:8081/v1/chat/completions",
+  "batch_size": 20,
+  "max_context_length": 8192,
+  "threads": 8,
+  "temperature": 0.2,
+  "enable_thinking": false,
+  "retry_attempts": 2,
+  "timeout_seconds": 120
+}

@@ -1,0 +1,47 @@
+{
+  "images": {
+    "textcard": {
+      "path": "project\\departments\\910_技术与平台工程中心\\tests\\images\\img_textcard.png",
+      "expected_text": [
+        "FLASH SALE",
+        "$49.99",
+        "midnight",
+        "hidden fees"
+      ]
+    },
+    "shapes": {
+      "path": "project\\departments\\910_技术与平台工程中心\\tests\\images\\img_shapes.png",
+      "expected": "3 red circles, 2 blue squares, 1 green triangle"
+    }
+  },
+  "answers": [
+    {
+      "elapsed_sec": 4.6,
+      "content": "FLASH SALE\n$49.99\nEnds at midnight tonight\nNo hidden fees",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 200,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "image": "textcard",
+      "prompt": "Read all the text in this image exactly, line by line. Output only the text."
+    },
+    {
+      "elapsed_sec": 12.9,
+      "content": "Based on the image, here is a description of the shapes and colors, followed by the count of each shape type:\n\n**Description:**\n\nThe image contains a collection of basic geometric shapes arranged in two rows.\n\n*   **Shapes and Colors:**\n    *   There are three **red circles** in the top left.\n    *   There are two **blue squares** on the top right.\n    *   There is one **green triangle** in the bottom left.\n\n**Shape Count:**\n\n*   **Circles:** 3\n*   **Squares:** 2\n*   **Triangles:** 1",
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 196,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "image": "shapes",
+      "prompt": "Describe the shapes and colors in this image. Count each shape type."
+    }
+  ]
+}
