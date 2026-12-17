@@ -9,10 +9,12 @@
 | 对象 | 位置 | 版本/大小 |
 | :--- | :--- | :--- |
 | llama.cpp CPU 二进制 | `Software\llama.cpp\b13409\cpu\llama-server.exe` | build 13409（1.2.0-dev），26.26 MiB 包 |
-| 模型 1（速度对照） | `Software\llama.cpp\b13409\models\LFM3-1.7B-Q4_K_M.gguf` | 1,099,627,776 B，SHA256 `5ba1edf4…857bf` |
+| 模型 1（已删除） | `Software\llama.cpp\b13409\models\LFM3-1.7B-Q4_K_M.gguf` | 曾下载 1,099,627,776 B（SHA256 `5ba1edf4…857bf`）；2026-12-17 因质量淘汰按用户指令删除本地文件，基准记录保留在 P0 实测记录 |
 | 模型 2（当前首选） | `Software\llama.cpp\b13409\models\NVIDIA-Nemotron-3.5-Bolt-E4B-Q8_0.gguf` | 8,003,720,576 B，SHA256 `0c0a29a1…972e` |
 
 CUDA 版未下载（显卡关闭，留待 P1-0 开卡时同版补装）。模型是本机常驻服务用的文件，**不要**被其他服务重复下载多份；换模型只换 `-m` 指向并重启服务。
+
+> **视觉能力核查（2026-12-17）**：当前首选 Nemotron Bolt E4B 的 **GGUF 本地版不能识图**——HF 元数据为 `text-generation`、仓库无视觉投影文件（mmproj），llama.cpp 只能文本推理。上游 BF16 原模型为 Gemma4 多模态架构（含 processor 与 image-text-to-text 标签），但 NVIDIA 官方卡的 Inputs/Outputs 写明为 Text/Text，官方部署示例亦显式将 image/video/audio 上限设为 0；即上游发布口径同样按纯文本部署。日后如需识图，须另行选带 mmproj 的 VLM 模型（如 Gemma 系多模态 GGUF）单独建项测试，不能用本权重凑数。
 
 ## 二、模型从哪里来、怎么下
 
