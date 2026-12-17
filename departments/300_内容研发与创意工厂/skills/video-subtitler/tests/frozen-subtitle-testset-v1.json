@@ -1,0 +1,30 @@
+{
+  "testset": "frozen-subtitle-testset-v1",
+  "created": "2026-12-17",
+  "owner_department": "300",
+  "purpose": "P0 L4 benchmark for local llama.cpp translation (EN->ZH). Frozen: do not edit after first benchmark run; create v2 for changes.",
+  "source_language": "en",
+  "target_language": "zh",
+  "segments": [
+    {"id": 1, "start": 0.0, "end": 3.2, "text": "Welcome back to the channel. Today we are comparing two budget phones side by side.", "reference_zh": "欢迎回到本频道。今天我们将两款千元机放在一起做对比。", "key_terms": []},
+    {"id": 2, "start": 3.2, "end": 6.5, "text": "The first one costs just forty-nine dollars and ninety-nine cents during the flash sale.", "reference_zh": "第一款在限时促销期间只要 49.99 美元。", "key_terms": ["49.99"]},
+    {"id": 3, "start": 6.5, "end": 9.8, "text": "The flash sale ends at midnight tonight, so do not wait too long.", "reference_zh": "限时促销今晚午夜就结束了，所以不要等太久。", "key_terms": ["午夜"]},
+    {"id": 4, "start": 9.8, "end": 13.0, "text": "This phone is not compatible with the iPhone 15 case you already own.", "reference_zh": "这款手机与你已有的 iPhone 15 手机壳不兼容。", "key_terms": ["iPhone 15", "不兼容"]},
+    {"id": 5, "start": 13.0, "end": 16.4, "text": "The battery easily lasts up to thirty hours of normal everyday use.", "reference_zh": "电池在日常正常使用下轻松续航可达 30 小时。", "key_terms": ["30"]},
+    {"id": 6, "start": 16.4, "end": 19.7, "text": "Customer support responded within two hours and solved the problem the same day.", "reference_zh": "客服在两小时内就回复了，并当场解决了这个问题。", "key_terms": ["两小时"]},
+    {"id": 7, "start": 19.7, "end": 23.0, "text": "You get a buy-one-get-one-free offer, but shipping costs an extra five dollars.", "reference_zh": "你可以享受买一赠一优惠，但运费要额外收 5 美元。", "key_terms": ["买一赠一", "5"]},
+    {"id": 8, "start": 23.0, "end": 26.3, "text": "There are no hidden fees, and you can cancel your subscription at any time.", "reference_zh": "没有任何隐藏费用，你也可以随时取消订阅。", "key_terms": ["隐藏费用"]},
+    {"id": 9, "start": 26.3, "end": 29.6, "text": "I was worried it would break the bank, but the final price surprised me.", "reference_zh": "我本来担心它会贵得离谱，但最终价格让我很惊喜。", "key_terms": []},
+    {"id": 10, "start": 29.6, "end": 32.9, "text": "The screen is brighter outdoors than any other phone in this price range.", "reference_zh": "在这个价位段里，它的屏幕在户外比任何一款手机都亮。", "key_terms": []},
+    {"id": 11, "start": 32.9, "end": 36.2, "text": "Please keep the receipt, because the warranty only covers manufacturing defects.", "reference_zh": "请保留好收据，因为保修只覆盖制造缺陷。", "key_terms": ["保修"]},
+    {"id": 12, "start": 36.2, "end": 39.5, "text": "Do not charge it overnight if you plan to store it for a long time.", "reference_zh": "如果你打算长期存放，不要整夜给它充电。", "key_terms": []},
+    {"id": 13, "start": 39.5, "end": 42.8, "text": "The camera works well in low light, although the photos look slightly soft.", "reference_zh": "相机在低光环境下表现不错，只是照片看起来稍微有点发软。", "key_terms": []},
+    {"id": 14, "start": 42.8, "end": 46.1, "text": "We tested the speaker at maximum volume for ten minutes without distortion.", "reference_zh": "我们以最大音量测试扬声器十分钟，没有出现失真。", "key_terms": ["十分钟"]},
+    {"id": 15, "start": 46.1, "end": 49.4, "text": "If your package arrives damaged, contact us before you open the box.", "reference_zh": "如果你的包裹送达时有损坏，请在拆箱前联系我们。", "key_terms": []},
+    {"id": 16, "start": 49.4, "end": 52.7, "text": "The offer is available in the United States and Canada only.", "reference_zh": "这项优惠仅适用于美国和加拿大。", "key_terms": ["美国", "加拿大"]},
+    {"id": 17, "start": 52.7, "end": 56.0, "text": "First, download the app. Then, create your account with an email address.", "reference_zh": "首先下载这款应用。然后用电子邮箱地址创建你的账号。", "key_terms": []},
+    {"id": 18, "start": 56.0, "end": 59.3, "text": "Nobody expected such a small phone to run games this smoothly.", "reference_zh": "没人想到这么小的手机也能如此流畅地运行游戏。", "key_terms": []},
+    {"id": 19, "start": 59.3, "end": 62.6, "text": "The price goes back up tomorrow morning, so this is your last chance.", "reference_zh": "价格明早就会涨回去，这是你最后的机会。", "key_terms": []},
+    {"id": 20, "start": 62.6, "end": 66.0, "text": "Thanks for watching. Subscribe for more honest reviews like this one.", "reference_zh": "感谢观看。订阅频道，获取更多这样真实的测评。", "key_terms": []}
+  ]
+}
