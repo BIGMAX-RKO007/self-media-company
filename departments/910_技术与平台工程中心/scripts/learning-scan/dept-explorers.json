@@ -1,0 +1,29 @@
+{
+  "registry_version": 1,
+  "description": "Per-department exploration scripts registered for 000 global orchestration (DB-20261217-07). Pilot: 910 enabled; others join as their lists are confirmed.",
+  "departments": [
+    {
+      "department": "910",
+      "enabled": true,
+      "report_path": "C:\\Users\\FX\\Projects\\910-learning-scan\\data\\910-report.json",
+      "live_command": ["python", "C:\\Users\\FX\\Projects\\910-learning-scan\\scripts\\weekly_hf_scan.py", "--state-path", "C:\\Users\\FX\\Projects\\910-learning-scan\\data\\scan-state.json", "--output-dir", "C:\\Users\\FX\\project\\departments\\910_技术与平台工程中心\\情报日志", "--json-stdout"],
+      "timeout_sec": 600
+    },
+    {"department": "000", "enabled": false},
+    {"department": "010", "enabled": false},
+    {"department": "020", "enabled": false},
+    {"department": "030", "enabled": false},
+    {"department": "040", "enabled": false},
+    {"department": "100", "enabled": false},
+    {"department": "200", "enabled": false},
+    {"department": "300", "enabled": false},
+    {"department": "400", "enabled": false},
+    {"department": "500", "enabled": false},
+    {"department": "600", "enabled": false},
+    {"department": "700", "enabled": false},
+    {"department": "800", "enabled": false},
+    {"department": "920", "enabled": false},
+    {"department": "930", "enabled": false},
+    {"department": "940", "enabled": false}
+  ]
+}

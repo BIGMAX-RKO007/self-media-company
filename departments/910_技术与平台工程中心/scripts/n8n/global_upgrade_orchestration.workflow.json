@@ -1,0 +1,43 @@
+{
+  "name": "000-Global-Upgrade-Exploration",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger (000)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "command": "C:\\Users\\FX\\AppData\\Local\\mise\\shims\\python.exe",
+        "commandParameters": "\"C:\\Users\\FX\\Projects\\910-learning-scan\\scripts\\global_exploration.py\" --registry \"C:\\Users\\FX\\Projects\\910-learning-scan\\data\\dept-explorers.json\" --output-dir \"C:\\Users\\FX\\project\\departments\\910_技术与平台工程中心\\情报日志\""
+      },
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Run global exploration (910 orchestrator)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (000)": {
+      "main": [
+        [
+          {
+            "node": "Run global exploration (910 orchestrator)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "DB-20261217-07 pilot. Manual trigger by 000; logic lives in global_exploration.py (910). Exploration only - never upgrades. Import after n8n 2.50.14 install smoke passes; verify Execute Command node params on this n8n version before enabling."
+  }
+}

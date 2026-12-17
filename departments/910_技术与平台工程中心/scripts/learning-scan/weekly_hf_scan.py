@@ -70,6 +70,8 @@ def main() -> int:
     ap.add_argument("--state-path", required=True)
     ap.add_argument("--output-dir", required=True)
     ap.add_argument("--seed", action="store_true", help="record baseline, report no new items")
+    ap.add_argument("--json-output", help="also write contract-v1 JSON report to this path")
+    ap.add_argument("--json-stdout", action="store_true", help="print contract-v1 JSON to stdout")
     args = ap.parse_args()
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -85,7 +87,8 @@ def main() -> int:
             if r[1] in result["seen_now"] and (r[1] not in old_seen or old_seen[r[1]] != r[2])
         ]
 
-    release_changed = bool(result["release_tag"]) and result["release_tag"] != state.get("llama_release", "")
+    prev_release = state.get("llama_release", "")
+    release_changed = bool(result["release_tag"]) and result["release_tag"] != prev_release and bool(prev_release)
     state["seen"] = {**old_seen, **result["seen_now"]}
     state["llama_release"] = result["release_tag"] or state.get("llama_release", "")
     state["last_run"] = datetime.now(timezone.utc).isoformat()
@@ -123,6 +126,38 @@ def main() -> int:
         lines.append(f"| {mid} | {mod} | {dl} | {likes} |")
         lines.append("")
     out_file.write_text("\n".join(lines), encoding="utf-8")
+
+    contract = {
+        "contract_version": 1,
+        "department": "910",
+        "run_at": datetime.now(timezone.utc).isoformat(),
+        "source": "weekly_hf_scan.py",
+        "items": [],
+        "summary": {"new_items": len(new_items), "seed": args.seed},
+    }
+    if release_changed:
+        contract["items"].append({
+            "asset": "llama.cpp", "category": "software",
+            "current_version": prev_release,
+            "latest_version": result["release_tag"],
+            "source_url": "https://github.com/ggml-org/llama.cpp/releases",
+            "checked_at": today, "recommendation": "upgrade",
+            "reason": "llama.cpp 发行更新", "est_cost": "工时待估", "risk": "需回归验证",
+        })
+    for author, mid, mod, dl, likes in new_items:
+        contract["items"].append({
+            "asset": mid, "category": "model-candidate",
+            "current_version": "未安装", "latest_version": mod,
+            "source_url": f"https://huggingface.co/{mid}",
+            "checked_at": today, "recommendation": "watch",
+            "reason": "HF 新条目，待初筛", "est_cost": "未评估", "risk": "未评估",
+        })
+    if args.json_output:
+        jp = Path(args.json_output)
+        jp.parent.mkdir(parents=True, exist_ok=True)
+        jp.write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.json_stdout:
+        print(json.dumps(contract, ensure_ascii=False))
     print(f"scan done: new={len(new_items)} release_changed={release_changed} seed={args.seed} -> {out_file}")
     return 0
 

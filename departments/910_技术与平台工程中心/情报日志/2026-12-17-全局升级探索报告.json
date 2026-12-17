@@ -1,0 +1,126 @@
+{
+  "contract_version": 1,
+  "run_at": "2026-12-17T05:49:02.279644+00:00",
+  "trigger": "000-global-exploration",
+  "departments": [
+    {
+      "department": "910",
+      "status": "ok(file)",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "000",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "010",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "020",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "030",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "040",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "100",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "200",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "300",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "400",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "500",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "600",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "700",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "800",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "920",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "930",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    },
+    {
+      "department": "940",
+      "status": "not-connected",
+      "validation": [],
+      "items": [],
+      "decision": null
+    }
+  ]
+}
