@@ -88,7 +88,7 @@ resp = json.loads(urllib.request.urlopen(req, timeout=300).read().decode("utf-8"
 print(resp["choices"][0]["message"]["content"])
 ```
 
-**分工定位（重要）**：本地常驻模型只干小活——短文本翻译/清洗、分类打标、格式整理等低延迟小任务；主力与复杂任务走云端。云端统一入口是本机已有的 **LiteLLM 代理**（`Software\litellm`，配置在 `Projects\ai-hub\config\litellm.yaml`，端口 4000）：后续给它加一个指向 `http://127.0.0.1:8080/v1` 的本地 deployment 后，其他服务既可直连本地（调试/底线），也可经 LiteLLM 按模型名统一路由（该配置由 ai-hub 项目归属方确认后改，本指南不擅改）。
+**分工定位（重要，DB-20261217-09）**：本地常驻模型的定位是**云端预处理层**——先在本地把信息与提示词梳理结构化、把图片/音视频内容做成云模型易消费的输入（要点、标签、精选片段），再经 LiteLLM 发往云端主力，往往更精准且敏感原文不出本机；短文本翻译/清洗/分类等小任务也可直接在本地完成。云端统一入口是本机已有的 **LiteLLM 代理**（`Software\litellm`，配置在 `Projects\ai-hub\config\litellm.yaml`，端口 4000）：后续给它加一个指向 `http://127.0.0.1:8080/v1` 的本地 deployment 后，其他服务既可直连本地（调试/底线），也可经 LiteLLM 按模型名统一路由（该配置由 ai-hub 项目归属方确认后改，本指南不擅改）。多模态候选队列与无审查变体的同台实测规则见定版 DB-20261217-09。
 
 ## 六、思考模式：为什么关、关了有什么影响（实测）
 
