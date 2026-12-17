@@ -15,6 +15,7 @@
 CUDA 版未下载（显卡关闭，留待 P1-0 开卡时同版补装）。模型是本机常驻服务用的文件，**不要**被其他服务重复下载多份；换模型只换 `-m` 指向并重启服务。
 
 > **视觉能力核查（2026-12-17）**：当前首选 Nemotron Bolt E4B 的 **GGUF 本地版不能识图**——HF 元数据为 `text-generation`、仓库无视觉投影文件（mmproj），llama.cpp 只能文本推理。上游 BF16 原模型为 Gemma4 多模态架构（含 processor 与 image-text-to-text 标签），但 NVIDIA 官方卡的 Inputs/Outputs 写明为 Text/Text，官方部署示例亦显式将 image/video/audio 上限设为 0；即上游发布口径同样按纯文本部署。日后如需识图，须另行选带 mmproj 的 VLM 模型（如 Gemma 系多模态 GGUF）单独建项测试，不能用本权重凑数。
+> **为何本轮没选 Gemma 多模态（复盘）**：①本轮任务定义是字幕文本翻译，验收只测文本，视觉不在需求内；②候选发现范围是三家作者「最新 8 条」元数据扫描，Gemma 仓未进该截面——属漏检而非比选淘汰；③Nemotron Bolt 本就是从 Gemma-4-E4B-it 后训练出的文本强化版，在冻结文本测试集上达标。Gemma4-E4B-it GGUF（Q4_0 4,378.1 MiB + mmproj Q8_0 533.9 MiB，pipeline `any-to-any`，ggml-org 官方仓有现货）已补录为视觉候选，是否建项由总裁办按视觉需求决定。
 
 ## 二、模型从哪里来、怎么下
 
