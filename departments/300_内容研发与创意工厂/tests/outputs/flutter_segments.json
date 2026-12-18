@@ -1,0 +1,17 @@
+[
+  {
+    "start": 0.0,
+    "end": 2.96,
+    "text": "Want to learn how to make desktop applications that pop?"
+  },
+  {
+    "start": 2.96,
+    "end": 7.12,
+    "text": "Come check out our YouTube video with Matt from Canonical on Flutter's new experimental"
+  },
+  {
+    "start": 7.12,
+    "end": 10.72,
+    "text": "window APIs, part of our Flutter Create series on YouTube."
+  }
+]

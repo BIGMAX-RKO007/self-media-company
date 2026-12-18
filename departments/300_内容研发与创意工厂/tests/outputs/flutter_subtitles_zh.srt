@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:02,960
+想学习如何制作弹出式桌面应用程序吗？
+
+2
+00:00:02,960 --> 00:00:07,120
+快来看看我们关于 Flutter 新实验性窗口 API 的 YouTube 视频，视频中邀请了来自 Canonical 的 Matt，这是我们在 YouTube 上的 Flutter Create 系列的一部分。
+
+3
+00:00:07,120 --> 00:00:10,720
+快来看看我们关于 Flutter 新实验性窗口 API 的 YouTube 视频，视频中邀请了来自 Canonical 的 Matt，这是我们在 YouTube 上的 Flutter Create 系列的一部分。
+

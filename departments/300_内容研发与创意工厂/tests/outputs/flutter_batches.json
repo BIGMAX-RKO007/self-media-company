@@ -1,0 +1,61 @@
+{
+  "source_file": "C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\tests\\outputs\\flutter_segments.json",
+  "total_segments": 4,
+  "batch_size": 20,
+  "total_batches": 1,
+  "batches": [
+    {
+      "batch_id": 1,
+      "line_count": 4,
+      "segments": [
+        {
+          "id": 1,
+          "start": 0.0,
+          "end": 2.8,
+          "text": "Want to learn how to make desktop applications that pop?"
+        },
+        {
+          "id": 2,
+          "start": 2.8,
+          "end": 5.68,
+          "text": "Come check out our YouTube video with Matt from Canonical"
+        },
+        {
+          "id": 3,
+          "start": 5.68,
+          "end": 8.08,
+          "text": "on Flutter's new experimental windowing APIs,"
+        },
+        {
+          "id": 4,
+          "start": 8.08,
+          "end": 10.8,
+          "text": "part of our Flutter Create series on YouTube."
+        }
+      ],
+      "batch_text": "Want to learn how to make desktop applications that pop?\nCome check out our YouTube video with Matt from Canonical\non Flutter's new experimental windowing APIs,\npart of our Flutter Create series on YouTube.",
+      "original_timestamps": [
+        {
+          "id": 1,
+          "start": 0.0,
+          "end": 2.8
+        },
+        {
+          "id": 2,
+          "start": 2.8,
+          "end": 5.68
+        },
+        {
+          "id": 3,
+          "start": 5.68,
+          "end": 8.08
+        },
+        {
+          "id": 4,
+          "start": 8.08,
+          "end": 10.8
+        }
+      ]
+    }
+  ]
+}
