@@ -1,0 +1,300 @@
+{
+  "name": "P05-Subtitle-Translation-Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Manual Trigger (000)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "video_path",
+              "value": "={{ $json.video_path || '' }}"
+            },
+            {
+              "name": "source_lang",
+              "value": "en"
+            },
+            {
+              "name": "target_lang",
+              "value": "zh"
+            },
+            {
+              "name": "llama_endpoint",
+              "value": "http://127.0.0.1:8080/v1/chat/completions"
+            },
+            {
+              "name": "batch_size",
+              "value": "20"
+            },
+            {
+              "name": "output_dir",
+              "value": "C:\\\\Users\\\\FX\\\\project\\\\departments\\\\300_内容研发与创意工厂\\\\tests\\\\outputs"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Set Pipeline Params (300)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "command": "ffmpeg",
+        "commandParameters": "-i {{ $json.video_path }} -vn -acodec pcm_s16le -ar 16000 -ac 1 {{ $json.output_dir }}/audio.wav -y",
+        "additional": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "Extract Audio (910)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "command": "python",
+        "commandParameters": "\"C:\\\\Users\\\\FX\\\\project\\\\departments\\\\910_技术与平台工程中心\\\\scripts\\\\llama\\\\whisper_transcribe.py\" --audio {{ $json.output_dir }}/audio.wav --out {{ $json.output_dir }}/segments.json --lang {{ $json.source_lang }}",
+        "additional": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000104",
+      "name": "Transcribe Segments (910/Whisper)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {
+        "command": "python",
+        "commandParameters": "\"C:\\\\Users\\\\FX\\\\project\\\\departments\\\\910_技术与平台工程中心\\\\scripts\\\\llama\\\\preprocess_segments.py\" --input {{ $json.output_dir }}/segments.json --batch-size {{ $json.batch_size }} --out {{ $json.output_dir }}/batches.json",
+        "additional": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000105",
+      "name": "Preprocess Batches (300)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1200, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.llama_endpoint }}",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "model": "local",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a subtitle translator. For each input line output the translated line only."
+              },
+              {
+                "role": "user",
+                "content": "={{ $json.batch_text }}"
+              }
+            ],
+            "temperature": 0.2,
+            "max_tokens": 2048,
+            "stream": false,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        },
+        "responseFormat": "json",
+        "authentication": "none"
+      },
+      "id": "00000000-0000-4000-8000-000000000106",
+      "name": "Translate via llama.cpp (910 @8080)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1440, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "translated_text",
+              "value": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "name": "original_timestamps",
+              "value": "={{ $json.original_timestamps }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000107",
+      "name": "Post-Process & Assemble SRT (300)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [1680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.translated_text }}",
+              "operation": "notEmpty",
+              "value2": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000108",
+      "name": "Quality Gate (000)",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [1920, 200]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $json.output_dir }}/subtitles_{{ $now.format('YYYYMMDD-HHmmss') }}.srt",
+        "fileData": "={{ $json.translated_text }}",
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000109",
+      "name": "Write SRT Output (300)",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [2160, 100]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $json.output_dir }}/log_{{ $now.format('YYYYMMDD-HHmmss') }}.json",
+        "fileData": "={{ $json }}",
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000110",
+      "name": "Archive Execution Log (910)",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [2160, 400]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (000)": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Params (300)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Pipeline Params (300)": {
+      "main": [
+        [
+          {
+            "node": "Extract Audio (910)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Audio (910)": {
+      "main": [
+        [
+          {
+            "node": "Transcribe Segments (910/Whisper)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe Segments (910/Whisper)": {
+      "main": [
+        [
+          {
+            "node": "Preprocess Batches (300)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preprocess Batches (300)": {
+      "main": [
+        [
+          {
+            "node": "Translate via llama.cpp (910 @8080)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate via llama.cpp (910 @8080)": {
+      "main": [
+        [
+          {
+            "node": "Post-Process & Assemble SRT (300)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post-Process & Assemble SRT (300)": {
+      "main": [
+        [
+          {
+            "node": "Quality Gate (000)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quality Gate (000)": {
+      "main": [
+        [
+          {
+            "node": "Write SRT Output (300)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Archive Execution Log (910)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write SRT Output (300)": {
+      "main": [
+        [
+          {
+            "node": "Archive Execution Log (910)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "P0-5 三形态全链路字幕翻译工作流。手动触发由 000 发起；逻辑脚本由 910 提供；视频与测试集由 300 提供。P0 阶段 ECO CPU-only，llama-server 端口 8080（Nemotron Bolt E4B）。"
+  }
+}

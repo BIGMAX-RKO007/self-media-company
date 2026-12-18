@@ -1,0 +1,44 @@
+{
+  "manifest_name": "P0-5 Test Video Manifest",
+  "version": "v1.0",
+  "created": "2026-12-18",
+  "owner_department": "300",
+  "purpose": "P0-5 三形态全链路字幕翻译测试用视频清单与代译基线",
+  "status": "pending_test_videos",
+  "test_videos": [
+    {
+      "video_id": "short_001",
+      "file_name": "test_phone_review_en.mp4",
+      "file_path": "C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\tests\\videos\\test_phone_review_en.mp4",
+      "duration_sec": 66,
+      "source_lang": "en",
+      "target_lang": "zh",
+      "platform": "TikTok / YouTube Shorts / Instagram Reels",
+      "description": "English budget phone review, 20 subtitle lines, matches frozen-subtitle-testset-v1",
+      "reference_zh_file": "C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\skills\\video-subtitler\\tests\\frozen-subtitle-testset-v1.json",
+      "expected_line_count": 20,
+      "status": "video_file_missing",
+      "notes": "需先放入测试视频文件，再运行 n8n 工作流"
+    }
+  ],
+  "quality_gate_thresholds": {
+    "line_completeness_min": 1.0,
+    "char_ratio_min": 0.5,
+    "char_ratio_max": 2.0,
+    "empty_line_ratio_max": 0.05,
+    "enable_thinking_required": false
+  },
+  "llama_config": {
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "model": "NVIDIA-Nemotron-3.5-Bolt-E4B-Q8_0.gguf",
+    "temperature": 0.2,
+    "max_tokens": 2048,
+    "batch_size": 20
+  },
+  "acceptance_criteria": [
+    "n8n 工作流可导入并手动触发",
+    "20 行冻结测试集翻译耗时 ≤ 60 秒",
+    "质量门控全部通过，产出合格 .srt 文件",
+    "所有节点日志完整留存"
+  ]
+}
