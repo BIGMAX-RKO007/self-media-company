@@ -1,0 +1,416 @@
+{
+  "audio_path": "C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\tests\\outputs\\audio.wav",
+  "language": "en",
+  "language_probability": 1,
+  "duration": 218.127,
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.18,
+      "end": 2.18,
+      "text": "Good morning!"
+    },
+    {
+      "id": 2,
+      "start": 2.18,
+      "end": 7.18,
+      "text": "I'm trying to find a variety of vegetables."
+    },
+    {
+      "id": 3,
+      "start": 7.18,
+      "end": 9.18,
+      "text": "This is pretty hard!"
+    },
+    {
+      "id": 4,
+      "start": 9.18,
+      "end": 10.18,
+      "text": "That's right."
+    },
+    {
+      "id": 5,
+      "start": 10.18,
+      "end": 12.18,
+      "text": "What do you think this is?"
+    },
+    {
+      "id": 6,
+      "start": 12.18,
+      "end": 15.18,
+      "text": "It's a big pumpkin."
+    },
+    {
+      "id": 7,
+      "start": 15.18,
+      "end": 17.18,
+      "text": "It's a story from a long time ago."
+    },
+    {
+      "id": 8,
+      "start": 18.18,
+      "end": 20.18,
+      "text": "I think it's a pumpkin."
+    },
+    {
+      "id": 9,
+      "start": 20.18,
+      "end": 23.18,
+      "text": "Let's take it out!"
+    },
+    {
+      "id": 10,
+      "start": 23.18,
+      "end": 25.18,
+      "text": "Here we go!"
+    },
+    {
+      "id": 11,
+      "start": 25.18,
+      "end": 27.18,
+      "text": "Here we go!"
+    },
+    {
+      "id": 12,
+      "start": 27.18,
+      "end": 29.18,
+      "text": "Here we go!"
+    },
+    {
+      "id": 13,
+      "start": 30.18,
+      "end": 34.16,
+      "text": "It's a pumpkin!"
+    },
+    {
+      "id": 14,
+      "start": 34.16,
+      "end": 36.16,
+      "text": "It's a big pumpkin!"
+    },
+    {
+      "id": 15,
+      "start": 36.16,
+      "end": 38.16,
+      "text": "It's a big pumpkin!"
+    },
+    {
+      "id": 16,
+      "start": 38.16,
+      "end": 40.16,
+      "text": "Can you show us all of them?"
+    },
+    {
+      "id": 17,
+      "start": 43.16,
+      "end": 47.16,
+      "text": "Of course, it's a long one, but it's a big one!"
+    },
+    {
+      "id": 18,
+      "start": 47.16,
+      "end": 53.08,
+      "text": "Today, we're going to introduce you to this giant pumpkin."
+    },
+    {
+      "id": 19,
+      "start": 53.08,
+      "end": 55.08,
+      "text": "It's called Manda Daikon."
+    },
+    {
+      "id": 20,
+      "start": 55.08,
+      "end": 57.08,
+      "text": "Manda Daikon."
+    },
+    {
+      "id": 21,
+      "start": 57.08,
+      "end": 60.08,
+      "text": "We're in Onomichi City, Inno-Shima."
+    },
+    {
+      "id": 22,
+      "start": 60.08,
+      "end": 62.08,
+      "text": "It's called Manda Hakko."
+    },
+    {
+      "id": 23,
+      "start": 62.08,
+      "end": 65.08,
+      "text": "It's called Hakko Park."
+    },
+    {
+      "id": 24,
+      "start": 65.08,
+      "end": 67.08,
+      "text": "It's called Manda Hakko."
+    },
+    {
+      "id": 25,
+      "start": 67.08,
+      "end": 69.08,
+      "text": "It's a giant pumpkin."
+    },
+    {
+      "id": 26,
+      "start": 69.08,
+      "end": 73.08,
+      "text": "Let's measure it first."
+    },
+    {
+      "id": 27,
+      "start": 73.08,
+      "end": 75.08,
+      "text": "Here we go!"
+    },
+    {
+      "id": 28,
+      "start": 77.08,
+      "end": 82.08,
+      "text": "It's about 12.2kg."
+    },
+    {
+      "id": 29,
+      "start": 82.08,
+      "end": 88.08,
+      "text": "It's about 1kg of a regular Daikon."
+    },
+    {
+      "id": 30,
+      "start": 88.08,
+      "end": 91.08,
+      "text": "It's about 12.2kg."
+    },
+    {
+      "id": 31,
+      "start": 91.08,
+      "end": 95.08,
+      "text": "It's actually 1.5kg of a regular Daikon."
+    },
+    {
+      "id": 32,
+      "start": 95.08,
+      "end": 99.08,
+      "text": "It's about 30kg of a regular Daikon."
+    },
+    {
+      "id": 33,
+      "start": 99.08,
+      "end": 102.08,
+      "text": "It's still bigger."
+    },
+    {
+      "id": 34,
+      "start": 102.08,
+      "end": 107.08,
+      "text": "Let's take a look at Manda Daikon's best record."
+    },
+    {
+      "id": 35,
+      "start": 107.08,
+      "end": 109.08,
+      "text": "Here it is!"
+    },
+    {
+      "id": 36,
+      "start": 109.08,
+      "end": 114.08,
+      "text": "It's about 45kg."
+    },
+    {
+      "id": 37,
+      "start": 114.08,
+      "end": 117.08,
+      "text": "It's from the year 2023."
+    },
+    {
+      "id": 38,
+      "start": 117.08,
+      "end": 119.08,
+      "text": "It's a replica."
+    },
+    {
+      "id": 39,
+      "start": 119.08,
+      "end": 124.08,
+      "text": "It's still the biggest Daikon in the world."
+    },
+    {
+      "id": 40,
+      "start": 124.08,
+      "end": 127.08,
+      "text": "Why is it so big?"
+    },
+    {
+      "id": 41,
+      "start": 127.08,
+      "end": 130.08,
+      "text": "It's made by our company, Hiryu,"
+    },
+    {
+      "id": 42,
+      "start": 130.08,
+      "end": 132.08,
+      "text": "who was the one who made it."
+    },
+    {
+      "id": 43,
+      "start": 132.08,
+      "end": 137.08,
+      "text": "As a result, we've been able to grow more and more."
+    },
+    {
+      "id": 44,
+      "start": 137.08,
+      "end": 142.08,
+      "text": "It's been about 5 months since we started selling it."
+    },
+    {
+      "id": 45,
+      "start": 142.08,
+      "end": 145.08,
+      "text": "Other than the regular Daikon,"
+    },
+    {
+      "id": 46,
+      "start": 145.08,
+      "end": 148.08,
+      "text": "we also have 6kg of regular Daikon cabbage."
+    },
+    {
+      "id": 47,
+      "start": 148.08,
+      "end": 154.08,
+      "text": "We also have 288kg of regular Daikon cabbage."
+    },
+    {
+      "id": 48,
+      "start": 154.08,
+      "end": 159.08,
+      "text": "Manda Hakko has a lot of regular Daikon cabbage."
+    },
+    {
+      "id": 49,
+      "start": 159.08,
+      "end": 162.08,
+      "text": "It's not just the size,"
+    },
+    {
+      "id": 50,
+      "start": 162.08,
+      "end": 165.08,
+      "text": "but the taste is also amazing."
+    },
+    {
+      "id": 51,
+      "start": 165.08,
+      "end": 169.08,
+      "text": "Today, we're going to make a regular Daikon dish."
+    },
+    {
+      "id": 52,
+      "start": 169.08,
+      "end": 173.08,
+      "text": "First of all, it's a regular Daikon stick."
+    },
+    {
+      "id": 53,
+      "start": 173.08,
+      "end": 176.08,
+      "text": "It's not a green onion."
+    },
+    {
+      "id": 54,
+      "start": 176.08,
+      "end": 178.08,
+      "text": "It looks like a green onion."
+    },
+    {
+      "id": 55,
+      "start": 178.08,
+      "end": 181.08,
+      "text": "I've never seen it before."
+    },
+    {
+      "id": 56,
+      "start": 181.08,
+      "end": 184.08,
+      "text": "First of all, it's a stick."
+    },
+    {
+      "id": 57,
+      "start": 184.08,
+      "end": 187.08,
+      "text": "It's amazing."
+    },
+    {
+      "id": 58,
+      "start": 187.08,
+      "end": 190.08,
+      "text": "I don't think it's Daikon."
+    },
+    {
+      "id": 59,
+      "start": 190.08,
+      "end": 193.08,
+      "text": "It's sweet."
+    },
+    {
+      "id": 60,
+      "start": 193.08,
+      "end": 195.08,
+      "text": "It's sweet."
+    },
+    {
+      "id": 61,
+      "start": 195.08,
+      "end": 199.08,
+      "text": "It's the sweetness of the freshness of the fruit."
+    },
+    {
+      "id": 62,
+      "start": 199.08,
+      "end": 201.08,
+      "text": "Thank you."
+    },
+    {
+      "id": 63,
+      "start": 201.08,
+      "end": 204.08,
+      "text": "We also have a regular Daikon stick."
+    },
+    {
+      "id": 64,
+      "start": 204.08,
+      "end": 206.08,
+      "text": "Open!"
+    },
+    {
+      "id": 65,
+      "start": 206.08,
+      "end": 209.08,
+      "text": "It's huge!"
+    },
+    {
+      "id": 66,
+      "start": 209.08,
+      "end": 212.08,
+      "text": "This is a regular Daikon stick,"
+    },
+    {
+      "id": 67,
+      "start": 212.08,
+      "end": 215.08,
+      "text": "so it's a regular Daikon stick."
+    },
+    {
+      "id": 68,
+      "start": 215.08,
+      "end": 218.08,
+      "text": "We also have a regular Daikon stick."
+    }
+  ]
+}

@@ -34,7 +34,7 @@ def _make_payload(lines: List[str]) -> dict:
     # Build a concise instruction – we keep it short to preserve context budget.
     system_msg = {
         "role": "system",
-        "content": "You are a subtitle translator. For each input line output the translated line only."
+        "content": "You are a subtitle translator. Translate each input line into Simplified Chinese (简体中文). Output only the translated line, no explanations."
     }
     user_msg = {
         "role": "user",
