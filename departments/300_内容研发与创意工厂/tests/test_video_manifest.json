@@ -17,7 +17,7 @@
       "description": "English budget phone review, 20 subtitle lines, matches frozen-subtitle-testset-v1",
       "reference_zh_file": "C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\skills\\video-subtitler\\tests\\frozen-subtitle-testset-v1.json",
       "expected_line_count": 20,
-      "status": "video_file_missing",
+      "status": "ready",
       "notes": "需先放入测试视频文件，再运行 n8n 工作流"
     }
   ],
