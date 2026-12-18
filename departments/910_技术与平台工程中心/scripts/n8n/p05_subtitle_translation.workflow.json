@@ -7,7 +7,10 @@
       "name": "Manual Trigger (000)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [
+        240,
+        300
+      ]
     },
     {
       "parameters": {
@@ -45,7 +48,10 @@
       "name": "Set Pipeline Params (300)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 1,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
@@ -57,7 +63,10 @@
       "name": "Extract Audio (910)",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
-      "position": [720, 300]
+      "position": [
+        720,
+        300
+      ]
     },
     {
       "parameters": {
@@ -69,7 +78,10 @@
       "name": "Transcribe Segments (910/Whisper)",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
-      "position": [960, 300]
+      "position": [
+        960,
+        300
+      ]
     },
     {
       "parameters": {
@@ -81,7 +93,10 @@
       "name": "Preprocess Batches (300)",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
-      "position": [1200, 300]
+      "position": [
+        1200,
+        300
+      ]
     },
     {
       "parameters": {
@@ -115,7 +130,10 @@
       "name": "Translate via llama.cpp (910 @8080)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [1440, 300]
+      "position": [
+        1440,
+        300
+      ]
     },
     {
       "parameters": {
@@ -137,7 +155,10 @@
       "name": "Post-Process & Assemble SRT (300)",
       "type": "n8n-nodes-base.set",
       "typeVersion": 1,
-      "position": [1680, 300]
+      "position": [
+        1680,
+        300
+      ]
     },
     {
       "parameters": {
@@ -156,11 +177,14 @@
       "name": "Quality Gate (000)",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 1,
-      "position": [1920, 200]
+      "position": [
+        1920,
+        200
+      ]
     },
     {
       "parameters": {
-        "filePath": "={{ $json.output_dir }}/subtitles_{{ $now.format('YYYYMMDD-HHmmss') }}.srt",
+        "filePath": "={{ $json.output_dir }}/subtitles_zh.srt",
         "fileData": "={{ $json.translated_text }}",
         "options": {}
       },
@@ -168,7 +192,24 @@
       "name": "Write SRT Output (300)",
       "type": "n8n-nodes-base.writeBinaryFile",
       "typeVersion": 1,
-      "position": [2160, 100]
+      "position": [
+        2160,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python",
+        "commandParameters": "\"C:\\Users\\FX\\project\\departments\\300_内容研发与创意工厂\\scripts\\burn_hardsub.py\" --video \"{{ $json.video_path }}\" --srt \"{{ $json.output_dir }}/subtitles_zh.srt\" --out \"{{ $json.output_dir }}/test_phone_review_zh_hardsub.mp4\""
+      },
+      "id": "00000000-0000-4000-8000-000000000111",
+      "name": "Burn Hard Subtitles (910)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        100
+      ]
     },
     {
       "parameters": {
@@ -180,7 +221,10 @@
       "name": "Archive Execution Log (910)",
       "type": "n8n-nodes-base.writeBinaryFile",
       "typeVersion": 1,
-      "position": [2160, 400]
+      "position": [
+        2160,
+        400
+      ]
     }
   ],
   "connections": {
@@ -283,6 +327,17 @@
       "main": [
         [
           {
+            "node": "Burn Hard Subtitles (910)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Burn Hard Subtitles (910)": {
+      "main": [
+        [
+          {
             "node": "Archive Execution Log (910)",
             "type": "main",
             "index": 0
@@ -295,6 +350,20 @@
     "executionOrder": "v1"
   },
   "meta": {
-    "note": "P0-5 三形态全链路字幕翻译工作流。手动触发由 000 发起；逻辑脚本由 910 提供；视频与测试集由 300 提供。P0 阶段 ECO CPU-only，llama-server 端口 8080（Nemotron Bolt E4B）。"
+    "note": "P0-5 三形态全链路字幕翻译工作流。手动触发由 000 发起；逻辑脚本由 910 提供；视频与测试集由 300 提供。P0 阶段 ECO CPU-only，llama-server 端口 8080（Nemotron Bolt E4B）。 N8: Burn Hard Subtitles (910) — ffmpeg subtitles滤镜将中文SRT硬烧入视频，输出 hard_sub_*.mp4；抽帧验证用 frames_hardsub/。",
+    "n8_hardsub_note": {
+      "step": "N8 Burn Hard Subtitles (910)",
+      "why": "SRT is external and invisible in plain screenshots / most players; hard-burn makes subtitle visible in burned video and in extracted keyframes for QA confirmation.",
+      "command_template": "ffmpeg -y -i <video_path> -vf \"subtitles='<escaped_srt_path>':force_style='Fontsize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Alignment=2,MarginV=18'\" -c:a copy <output_dir>/hard_sub_*.mp4",
+      "verified_local_script": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\burn_sub.py (run 2026: returncode 0, frames_hardsub/hardsub_1..5.jpg all contain burned Chinese subtitles, e.g. t=21.5s 我们把它拿出来吧！ t=111s 大约45公斤。)"
+    },
+    "n8_hardsub": {
+      "step": "N8 Burn Hard Subtitles (910)",
+      "script": "departments/300_内容研发与创意工厂/scripts/burn_hardsub.py",
+      "command": "python burn_hardsub.py --video <video_path> --srt <output_dir>/subtitles_zh.srt --out <output_dir>/test_phone_review_zh_hardsub.mp4",
+      "why": "External SRT is invisible in screenshots/most players; hard-burn makes Chinese subtitles visible in the output video and in extracted keyframes for QA. SRT filename fixed to subtitles_zh.srt so N8 reference is deterministic (no timestamp recompute race).",
+      "escaping": "Python wrapper copies SRT to ASCII temp dir and runs ffmpeg cwd=temp with relative sub.srt — avoids Windows drive-colon/backslash escaping of Chinese project paths.",
+      "verified": "Local run: ffmpeg returncode 0, hard_sub.mp4 12876473 bytes; frames_hardsub/hardsub_1..5.jpg extracted at subtitle middles (21.5s/66s/111s/151s/197s)."
+    }
   }
 }
