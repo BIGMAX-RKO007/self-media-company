@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.prefect/
+data/jobs/*
+!data/jobs/.gitkeep
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

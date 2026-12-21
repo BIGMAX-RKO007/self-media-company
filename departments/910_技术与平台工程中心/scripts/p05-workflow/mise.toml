@@ -1,0 +1,23 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+PYTHONUTF8 = "1"
+
+[tasks.install]
+description = "Install project dependencies"
+run = "uv sync"
+
+[tasks.run-url]
+description = "Run P0-5 pipeline once (pass --url/--path args after --)"
+run = "uv run python -m p05_workflow.run_p05"
+
+[tasks.serve]
+description = "Start local form page + API"
+run = "uv run uvicorn app.main:app --host 127.0.0.1 --port 8787 --reload"
+
+[tasks.dev]
+description = "Start local server (no reload)"
+run = "uv run uvicorn app.main:app --host 127.0.0.1 --port 8787"

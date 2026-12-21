@@ -1,441 +1,66 @@
 {
-  "total_batches": 4,
   "results": [
     {
       "batch_id": 1,
-      "translated_lines": [
-        "早上好！",
-        "我正想找各种蔬菜。",
-        "这真挺难的！",
-        "没错。",
-        "你觉得这是什么？",
-        "这是一个大南瓜。",
-        "这是一个很久以前的故事。",
-        "我想是南瓜。",
-        "我们把它拿出来吧！",
-        "来吧！",
-        "来吧！",
-        "来吧！",
-        "这是南瓜！",
-        "这是一个大南瓜！",
-        "这是一个大南瓜！",
-        "你能把它们都给我们看看吗？",
-        "当然，它很长，但它很大！",
-        "今天，我们要向大家介绍这个巨型南瓜。",
-        "它叫万达大根。",
-        "万达大根。"
+      "source_lines": [
+        "Five of the suspects who were arrested were the former J.A. officer, Abe Ryo.",
+        "According to the police, the man in the 3rd floor of Hirosaki-Chu-Ton-Chi, Rikujo-J.A.,",
+        "was immediately taken to the hospital after a fatal operation in September in Nagano Prefecture, Matsumoto City.",
+        "According to the investigation, some of the suspects were investigated in front of the police",
+        "and were told that they didn't want to go to the hospital because they were worried about their family."
       ],
-      "timestamps": [
+      "translated_lines": [
+        "被捕的五名嫌疑人中有一人是前J.A.官员阿部亮。",
+        "据警方称，来自梨仓J.A.弘崎中通知三楼的男子，",
+        "在九月长野县松本市进行致命手术后立即被送往医院。",
+        "根据调查，一些嫌疑人在警方面前接受了调查",
+        "并被告知他们不想去医院，因为担心家人。"
+      ],
+      "segments": [
         {
           "id": 1,
-          "start": 0.18,
-          "end": 2.18
+          "start": 0.78,
+          "end": 6.78,
+          "text": "Five of the suspects who were arrested were the former J.A. officer, Abe Ryo.",
+          "source_text": "Five of the suspects who were arrested were the former J.A. officer, Abe Ryo.",
+          "text_zh": "被捕的五名嫌疑人中有一人是前J.A.官员阿部亮。"
         },
         {
           "id": 2,
-          "start": 2.18,
-          "end": 7.18
+          "start": 6.78,
+          "end": 15.06,
+          "text": "According to the police, the man in the 3rd floor of Hirosaki-Chu-Ton-Chi, Rikujo-J.A.,",
+          "source_text": "According to the police, the man in the 3rd floor of Hirosaki-Chu-Ton-Chi, Rikujo-J.A.,",
+          "text_zh": "据警方称，来自梨仓J.A.弘崎中通知三楼的男子，"
         },
         {
           "id": 3,
-          "start": 7.18,
-          "end": 9.18
+          "start": 15.06,
+          "end": 24.06,
+          "text": "was immediately taken to the hospital after a fatal operation in September in Nagano Prefecture, Matsumoto City.",
+          "source_text": "was immediately taken to the hospital after a fatal operation in September in Nagano Prefecture, Matsumoto City.",
+          "text_zh": "在九月长野县松本市进行致命手术后立即被送往医院。"
         },
         {
           "id": 4,
-          "start": 9.18,
-          "end": 10.18
+          "start": 24.06,
+          "end": 30.06,
+          "text": "According to the investigation, some of the suspects were investigated in front of the police",
+          "source_text": "According to the investigation, some of the suspects were investigated in front of the police",
+          "text_zh": "根据调查，一些嫌疑人在警方面前接受了调查"
         },
         {
           "id": 5,
-          "start": 10.18,
-          "end": 12.18
-        },
-        {
-          "id": 6,
-          "start": 12.18,
-          "end": 15.18
-        },
-        {
-          "id": 7,
-          "start": 15.18,
-          "end": 17.18
-        },
-        {
-          "id": 8,
-          "start": 18.18,
-          "end": 20.18
-        },
-        {
-          "id": 9,
-          "start": 20.18,
-          "end": 23.18
-        },
-        {
-          "id": 10,
-          "start": 23.18,
-          "end": 25.18
-        },
-        {
-          "id": 11,
-          "start": 25.18,
-          "end": 27.18
-        },
-        {
-          "id": 12,
-          "start": 27.18,
-          "end": 29.18
-        },
-        {
-          "id": 13,
-          "start": 30.18,
-          "end": 34.16
-        },
-        {
-          "id": 14,
-          "start": 34.16,
-          "end": 36.16
-        },
-        {
-          "id": 15,
-          "start": 36.16,
-          "end": 38.16
-        },
-        {
-          "id": 16,
-          "start": 38.16,
-          "end": 40.16
-        },
-        {
-          "id": 17,
-          "start": 43.16,
-          "end": 47.16
-        },
-        {
-          "id": 18,
-          "start": 47.16,
-          "end": 53.08
-        },
-        {
-          "id": 19,
-          "start": 53.08,
-          "end": 55.08
-        },
-        {
-          "id": 20,
-          "start": 55.08,
-          "end": 57.08
-        }
-      ]
-    },
-    {
-      "batch_id": 2,
-      "translated_lines": [
-        "我们在大野市的稻野岛。",
-        "它叫万达八光。",
-        "它叫八光公园。",
-        "它叫万达八光。",
-        "这是一个巨型南瓜。",
-        "我们先来称一下重量。",
-        "来吧！",
-        "大约12.2公斤。",
-        "相当于普通大根1公斤。",
-        "大约12.2公斤。",
-        "实际上相当于普通大根1.5公斤。",
-        "相当于普通大根30公斤。",
-        "它还更大。",
-        "我们来看看万达大根的最佳记录。",
-        "在这里！",
-        "大约45公斤。",
-        "这是2023年的。",
-        "这是一个复制品。",
-        "它仍然是世界上最大的大根。",
-        "为什么它这么大呢？"
-      ],
-      "timestamps": [
-        {
-          "id": 21,
-          "start": 57.08,
-          "end": 60.08
-        },
-        {
-          "id": 22,
-          "start": 60.08,
-          "end": 62.08
-        },
-        {
-          "id": 23,
-          "start": 62.08,
-          "end": 65.08
-        },
-        {
-          "id": 24,
-          "start": 65.08,
-          "end": 67.08
-        },
-        {
-          "id": 25,
-          "start": 67.08,
-          "end": 69.08
-        },
-        {
-          "id": 26,
-          "start": 69.08,
-          "end": 73.08
-        },
-        {
-          "id": 27,
-          "start": 73.08,
-          "end": 75.08
-        },
-        {
-          "id": 28,
-          "start": 77.08,
-          "end": 82.08
-        },
-        {
-          "id": 29,
-          "start": 82.08,
-          "end": 88.08
-        },
-        {
-          "id": 30,
-          "start": 88.08,
-          "end": 91.08
-        },
-        {
-          "id": 31,
-          "start": 91.08,
-          "end": 95.08
-        },
-        {
-          "id": 32,
-          "start": 95.08,
-          "end": 99.08
-        },
-        {
-          "id": 33,
-          "start": 99.08,
-          "end": 102.08
-        },
-        {
-          "id": 34,
-          "start": 102.08,
-          "end": 107.08
-        },
-        {
-          "id": 35,
-          "start": 107.08,
-          "end": 109.08
-        },
-        {
-          "id": 36,
-          "start": 109.08,
-          "end": 114.08
-        },
-        {
-          "id": 37,
-          "start": 114.08,
-          "end": 117.08
-        },
-        {
-          "id": 38,
-          "start": 117.08,
-          "end": 119.08
-        },
-        {
-          "id": 39,
-          "start": 119.08,
-          "end": 124.08
-        },
-        {
-          "id": 40,
-          "start": 124.08,
-          "end": 127.08
-        }
-      ]
-    },
-    {
-      "batch_id": 3,
-      "translated_lines": [
-        "这是我们公司——蛭流制作的，",
-        "是我们制作的。",
-        "因此，我们不断发展壮大。",
-        "我们开始销售它已经有大约5个月了。",
-        "除了普通的白萝卜，",
-        "我们还有6公斤的普通白萝卜卷心菜。",
-        "我们还有288公斤的普通白萝卜卷心菜。",
-        "万田八幸有很多普通白萝卜卷心菜。",
-        "不只是大小，",
-        "味道也棒极了。",
-        "今天，我们要做一道白萝卜菜。",
-        "首先，是白萝卜条。",
-        "它不是葱。",
-        "看起来像葱。",
-        "我以前没见过。",
-        "首先，它是条状的。",
-        "太棒了。",
-        "我不认为它是白萝卜。",
-        "它是甜的。",
-        "它是甜的。"
-      ],
-      "timestamps": [
-        {
-          "id": 41,
-          "start": 127.08,
-          "end": 130.08
-        },
-        {
-          "id": 42,
-          "start": 130.08,
-          "end": 132.08
-        },
-        {
-          "id": 43,
-          "start": 132.08,
-          "end": 137.08
-        },
-        {
-          "id": 44,
-          "start": 137.08,
-          "end": 142.08
-        },
-        {
-          "id": 45,
-          "start": 142.08,
-          "end": 145.08
-        },
-        {
-          "id": 46,
-          "start": 145.08,
-          "end": 148.08
-        },
-        {
-          "id": 47,
-          "start": 148.08,
-          "end": 154.08
-        },
-        {
-          "id": 48,
-          "start": 154.08,
-          "end": 159.08
-        },
-        {
-          "id": 49,
-          "start": 159.08,
-          "end": 162.08
-        },
-        {
-          "id": 50,
-          "start": 162.08,
-          "end": 165.08
-        },
-        {
-          "id": 51,
-          "start": 165.08,
-          "end": 169.08
-        },
-        {
-          "id": 52,
-          "start": 169.08,
-          "end": 173.08
-        },
-        {
-          "id": 53,
-          "start": 173.08,
-          "end": 176.08
-        },
-        {
-          "id": 54,
-          "start": 176.08,
-          "end": 178.08
-        },
-        {
-          "id": 55,
-          "start": 178.08,
-          "end": 181.08
-        },
-        {
-          "id": 56,
-          "start": 181.08,
-          "end": 184.08
-        },
-        {
-          "id": 57,
-          "start": 184.08,
-          "end": 187.08
-        },
-        {
-          "id": 58,
-          "start": 187.08,
-          "end": 190.08
-        },
-        {
-          "id": 59,
-          "start": 190.08,
-          "end": 193.08
-        },
-        {
-          "id": 60,
-          "start": 193.08,
-          "end": 195.08
-        }
-      ]
-    },
-    {
-      "batch_id": 4,
-      "translated_lines": [
-        "是水果的清新甜味。",
-        "谢谢。",
-        "我们还有普通的白萝卜条。",
-        "开门！",
-        "好大！",
-        "这是普通的白萝卜条，",
-        "所以是普通的白萝卜条。",
-        "我们还有普通的白萝卜条。"
-      ],
-      "timestamps": [
-        {
-          "id": 61,
-          "start": 195.08,
-          "end": 199.08
-        },
-        {
-          "id": 62,
-          "start": 199.08,
-          "end": 201.08
-        },
-        {
-          "id": 63,
-          "start": 201.08,
-          "end": 204.08
-        },
-        {
-          "id": 64,
-          "start": 204.08,
-          "end": 206.08
-        },
-        {
-          "id": 65,
-          "start": 206.08,
-          "end": 209.08
-        },
-        {
-          "id": 66,
-          "start": 209.08,
-          "end": 212.08
-        },
-        {
-          "id": 67,
-          "start": 212.08,
-          "end": 215.08
-        },
-        {
-          "id": 68,
-          "start": 215.08,
-          "end": 218.08
+          "start": 30.06,
+          "end": 40.06,
+          "text": "and were told that they didn't want to go to the hospital because they were worried about their family.",
+          "source_text": "and were told that they didn't want to go to the hospital because they were worried about their family.",
+          "text_zh": "并被告知他们不想去医院，因为担心家人。"
         }
       ]
     }
-  ]
+  ],
+  "source_lang": "en",
+  "target_lang": "zh",
+  "batch_count": 1
 }

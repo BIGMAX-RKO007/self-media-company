@@ -1,0 +1,12 @@
+{
+  "video_type": "youtube",
+  "local_video_path": "C:\\Users\\FX\\AppData\\Local\\Temp\\youtube_kkqng8BDOZU.mp4",
+  "download_path": "yt-dlp -f best -o 'C:\\Users\\FX\\AppData\\Local\\Temp\\youtube_kkqng8BDOZU.mp4' --no-playlist 'https://youtu.be/kkqng8BDOZU'",
+  "original_video_path": "https://youtu.be/kkqng8BDOZU",
+  "video_path": "https://youtu.be/kkqng8BDOZU",
+  "detected_lang": "eng",
+  "ok": true,
+  "downloaded": true,
+  "source_lang": "en",
+  "target_lang": "zh"
+}

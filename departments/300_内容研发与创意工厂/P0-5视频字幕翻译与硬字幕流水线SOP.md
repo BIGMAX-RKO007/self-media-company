@@ -9,8 +9,12 @@
 ## 一、 流程概述 (Input to Output Pipeline)
 
 本项目构建了针对多媒体测试视频（如 Flutter 窗口化英文测试视频 `flutter_windowing_en.mp4`）的自动化全链路处理流水线：
-1. **输入 (Input)**：原始外语视频文件。
+
+**语言检测机制**：在 Workflow 启动后，通过 Python `langdetect`（或 `fasttext`）对视频音频进行自动语言判别，将结果动态写入 `source_lang` 与 `target_lang` 参数。若源语言非中文，则目标语言设为中文；若源语言为中文，则目标语言设为英文。该机制消除人工传参的依赖，适用于多语言场景切换。
+
+1. **输入 (Input)**：原始外语/中文视频文件（URL 或本地路径）。
 2. **核心步骤 (Processing)**：
+   - **语言自动检测**：Python 脚本检测音频语言，并确定 `source_lang` / `target_lang`。
    - 音频抽取与 Whisper 语音转写（产生带时间戳的原文片段）。
    - 本地大模型（Llama）智能翻译与行业术语对齐（生成中文翻译及 SRT 字幕）。
    - FFmpeg 硬件/软件级硬字幕高效烧录。
@@ -21,9 +25,20 @@
 
 ## 二、 全流程步骤详解
 
+### 步骤 0：语言自动检测 (Language Detection via Python)
+- **工具**：`langdetect` 或 `fasttext`（通过 n8n `Execute Command` 调用 Python 脚本）
+- **输入**：视频音频流（由步骤 1 的音频抽取得到的 `audio.wav` 片段）
+- **输出变量**：
+  - `detected_lang`：检测结果码，`"zh"`（中文）、`"en"`（英文）、`"ja"`（日语）等
+  - `source_lang`：自动设为 `detected_lang`
+  - `target_lang`：自动规则
+    - 若 `detected_lang` ≠ `"zh"` → `target_lang` = `"zh"`（中文输出）
+    - 若 `detected_lang` == `"zh"` → `target_lang` = `"en"`（英文输出）
+- **位置**：Manual Trigger 之后，Set Pipeline Parms 之前
+
 ### 步骤 1：准备输入文件
-- **源视频路径**：`project/departments/300_内容研发与创意工厂/tests/videos/flutter_windowing_en.mp4`
-- **操作要求**：确保视频格式支持，音频清晰。
+- **源视频路径**：`project/departments/300_内容研发与创意工厂/tests/videos/flutter_windowing_en.mp4`（或 URL）
+- **操作要求**：确保视频格式支持，音频清晰。Manual Trigger 仅需提供 `video_path`，其余参数由步骤 0 自动补齐。
 
 ### 步骤 2：语音转写 (Transcription via Faster-Whisper)
 - **脚本/引擎**：Faster-Whisper (`base` 模型，CPU int8 量化)。
