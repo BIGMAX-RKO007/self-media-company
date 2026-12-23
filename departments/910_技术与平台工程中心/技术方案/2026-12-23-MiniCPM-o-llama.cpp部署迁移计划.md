@@ -2,7 +2,7 @@
 
 > **版本**：v1.0.0（2026-12-23，待审）
 > **状态**：设计稿，未实施。审定后再开始执行。
-> **目标**：以 Windows 原生 llama.cpp（CUDA）常驻服务，替换当前 PyTorch + gptqmodel 子进程架构（`omni_transcribe.py` / `omni_translate.py`），全模态模型只听音频（不识别视频），同一模型包办识别与翻译。流水线保持"一行命令"不变。
+> **目标**：以 Windows 原生 llama.cpp（CUDA）常驻服务，替换当前 PyTorch + gptqmodel 子进程架构（`omni_transcribe.py` / `omni_translate.py`），全模态模型完整多模态能力部署（音频+视觉），同一模型包办识别与翻译。流水线保持"一行命令"不变。
 
 ---
 
@@ -11,7 +11,7 @@
 1. **用 llama.cpp 部署**：GGUF 路线是官方支持的端侧方案，部署方式更实用 `[官方]`。
 2. **不用 WSL**：双系统（Windows + Linux）长期维护与协调成本不可控，单系统部署。
 3. **Windows + 英伟达显卡**：在本机 Windows 上部署支持 Nvidia GPU 的 llama.cpp 服务，运行全模态模型（MiniCPM-o 4.5）。
-4. **只听音频**：全模态模型只负责音频识别，不识别视频；视觉/TTS 相关文件不下载、不进主链。
+4. **全模态能力完整保留**：部署形态支持音频+视觉完整多模态能力（含语音输出组件），不预设裁剪；当前字幕流水线只是首个落地场景，后续多模态能力按长远计划接入。
 5. **入仓规约**：仓库只提交文档、代码、脚本；模型权重、构建产物、视频产物均不入仓（见根 `.gitignore`）。`[实测]`
 
 ---
@@ -41,6 +41,8 @@
    │        llama.cpp 服务进程 (Windows, CUDA 构建, 常驻)
    │        ├─ 模型: MiniCPM-o-4_5-Q4_K_M.gguf (4.68GB) `[官方]`
    │        ├─ 音频编码器: audio/MiniCPM-o-4_5-audio-F16.gguf (0.61GB) `[官方]`
+   │        ├─ 视觉编码器: vision/MiniCPM-o-4_5-vision-F16.gguf (1.02GB) `[官方]`
+   │        └─ 语音输出组件: tts/ + token2wav-gguf/（按服务模式需要加载）`[官方]`
    │        ├─ 串行处理（单实例 FIFO 语义由服务端保证）
    │        └─ 显存常驻约 5.3GB 权重，空闲功耗由显卡低频状态决定 `[推断]`
    │
@@ -54,7 +56,7 @@
 ## 四、迁移 Todolist
 
 ### 阶段 0：资产准备（不改代码）
-- [ ] 下载 GGUF 到仓库之外的模型目录（如 `C:\Users\FX\Models\MiniCPM-o-4_5-gguf\`）：仅 `MiniCPM-o-4_5-Q4_K_M.gguf` + `audio/MiniCPM-o-4_5-audio-F16.gguf`，合计约 5.3GB
+- [ ] 下载 GGUF 到仓库之外的模型目录（如 `C:\Users\FX\Models\MiniCPM-o-4_5-gguf\`）：全模态完整组件集——`MiniCPM-o-4_5-Q4_K_M.gguf`（LLM）+ `audio/` 音频编码器 + `vision/` 视觉编码器 + `tts/` 与 `token2wav-gguf/` 语音输出组件，不做预设裁剪
 - [ ] 核对文件大小与官方元数据一致（HfApi `files_metadata`），记录校验结果
 - [ ] 确认 PyTorch 现行路径保持可运行（回退基线），不做任何改动
 
@@ -93,7 +95,7 @@
 
 1. 一行命令在 Windows 上独立完成全链路（下载→转写→翻译→烧录→导出），中间无人工协调步骤；
 2. 转写与翻译均由同一 llama.cpp 常驻服务提供，模型只加载一次（服务启动时），无 8080 旧翻译服务依赖；
-3. 全程不使用视频帧、不使用 WSL；
+3. 全程不使用 WSL（Windows 单系统）；
 4. 耗时不劣于现状基线（同一样本转写+翻译合计约 4m44s 为对比线），字幕质量经人工抽查可用。
 
 ---
