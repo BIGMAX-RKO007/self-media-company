@@ -179,3 +179,27 @@
 | 服务模式下音频请求格式与上下文长度 | 阶段 2/3 实测确定后写进配置 | 2–3 |
 
 > 说明：本计划中 `[官方]` 为官方仓库/模型页原文，`[实测]` 为本机已跑数据，`[推断]` 与 `[待验证]` 为尚未验证的判断；实施中每销一项，即把对应结论回填本表并按《事实核查规约》同步环境基线。
+
+---
+
+## 七、经验记录（问题与解决方案）
+
+> 2026-12-22/23 测试全过程沉淀；可复用操作手册见 `skills/minicpm-o-llamacpp-deploy/SKILL.md`。
+
+| # | 问题与现象 | 根因 | 解决方案与验证 |
+|---|---|---|---|
+| 1 | 下载极慢（约 0.4MB/s），先误判为下载源慢 | 本地 Wi-Fi 最后一跳差：接收速率仅 13Mbps、信号 -71dBm、网关 ping 丢包 30% | 改有线（1Gbps）：网关延迟 <1ms、下载提速 10 倍。教训：先查 `netsh wlan show interfaces` 判别假设 |
+| 2 | PyTorch 路线 GPTQ 加载连环报错（缺 optimum、缺 gptqmodel/auto-gptq） | transformers 4.51 的 GPTQ 量化器依赖链未装齐 | 依次装 `optimum==1.25.1` + `gptqmodel==4.2.5`（`--no-build-isolation`），并补其漏装依赖 `logbar==0.0.4`、`tokenicer==0.0.5`、`device-smi==0.4.1`、`random_word==1.0.13`；`tokenizers` 必须压回 `0.21.4`（4.51 要求 <0.22） |
+| 3 | GPTQ 模型生成时 `TritonMissing` | gptqmodel torch 后端在 `dequantize` 上用了 `torch.compile`，Windows 无 Triton | `torch._dynamo.config.disable = True` 走 eager；代价是慢速反量化（约 2.3 tok/s），仅作回退路线 |
+| 4 | 20 秒视频请求被 8192 上下文截断（图像切片过多） | 视觉切片 token 吃满上下文 | 字幕场景按时间窗切段（约 10 秒窗）；视觉输入控制在小图 |
+| 5 | 生成莫名其妙慢 20+ 分钟 | 模型默认 `num_beams=3`（其 `prepare_generation_config` 默认值） | 调用时显式 `num_beams=1` |
+| 6 | 标准接口文本→图像（或反之）连续调用必崩（进程被系统终止，日志停在图像请求开头，ucrtbase fastfail） | Comni fork 服务器的跨请求前缀缓存复用与多模态 token 插入冲突 | **所有标准请求统一带 `cache_prompt=false`**；已验证文本→图像→文本→图像两轮循环稳定（同实例不重启）；已提 issue tc-mb/llama.cpp-omni#205。排除项：双/单投影器配置、`--cache-reuse 0` 均无效 |
+| 7 | 标准接口音频输入报 500 `audio input is not supported` | 该服务器的标准对话接口不支持音频挂载（音频投影器启动参数不被加载，日志为证） | 音频必须走 omni 流式接口（见下）；不要在标准接口上反复试音频参数 |
+| 8 | 标准接口本地图片路径报 500 `Invalid image_url.url value` | 服务器拒绝本地文件路径 | 图像用 base64 data URL（或给服务器 `--media-path` 授权目录） |
+| 9 | omni 解码输出重复乱码（token 5417 “nbsp/bsp”死循环，喂给 TTS 产出 296 个乱码语音文件） | 调用协议错误：缺系统提示、缺会话配置、音频无任务指令直喂 | 按官方 worker 协议：`omni_init` 带 `voice_clone_prompt`+`assistant_prompt` → `break` + `update_session_config` → 音频/文本指令分开预填充（`cnt` 从 0 起）→ 解码带 `round_idx`+`length_penalty`。修正后 10 秒窗音频 1.7 秒解码出正确逐字转写 `[实测]` |
+| 10 | 双工流式同步调用死锁（客户端等解码结束、服务端等下一段预填充，互等近一小时） | 双工是实时对话语义，需并发喂入+消费（官方 worker 的并发架构） | 批量转写用单工（`duplex_mode=false`）的会话协议（见第 9 条）；双工仅用于实时对话场景 |
+| 11 | `omni_init` 后紧接着发标准请求触发断言崩溃（`pos_min == -1`，server.cpp:3821） | 两种模式共用同一实例的缓存状态互相污染（官方 worker 在模式切换时整进程重启） | 标准模式与 omni 模式不混用；模式切换 = 重启服务进程 |
+| 12 | 上游 llama.cpp 在 Windows 上 CUDA 构建连环失败（找不到 cudart、宿主编译器被 MinGW 抢、原生架构检测不到 GPU、MSBuild 认不到 Toolkit 目录） | PATH 被 MinGW 工具链污染 + CMake/生成器默认行为叠加 | 可用路线：目录联接 `C:\cuda128` 绕空格、显式 `-DCUDA_CUDART=...cudart.lib`、显式 MSVC `cl.exe` 宿主编译器、显式 `-DCMAKE_CUDA_ARCHITECTURES=120a-real`、生成器用 Ninja + `vcvarsall` 环境（MSBuild 生成器因 `CudaToolkitDir` 为空不可用）；已验证构建成功（367/367） |
+| 13 | 结论被纠正两次（GGUF 路线、Windows 解码上限） | 把旧版本/局部环境结论泛化 | 执行《事实核查规约》：版本绑定、证据分级、否定结论先反证搜索 |
+
+> 环境操作手册（启动参数、协议序列、故障速查）见 `skills/minicpm-o-llamacpp-deploy/SKILL.md`，后续部署与调用以 skill 为准。
