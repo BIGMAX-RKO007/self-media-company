@@ -67,10 +67,11 @@
 - [x] CUDA 二进制产出（预编译路线）：Comni 内置 CUDA 版 `llama-server.exe`（含 ggml-cuda/cublas DLL、自带 omni 流式接口）；已用阶段 0 的 Q4_K_M 模型实际启动验证：`/health` 200、显存约 6.8GB（日志在 `Software\llama.cpp\logs\omni-server-19080.*.log`）`[实测]`；自编译 CMake 构建未执行（工具链已就绪，需要时再编）
 
 ### 阶段 2：音频能力实测（决定接口形态）
-- [ ] 命令行形态验证：`llama-mtmd-cli` 对 16kHz wav 的音频输入参数与输出（与 PyTorch 版同一 antigravity 样本、同一 10 秒窗提示词对照）
-- [ ] 服务端形态验证：`llama-server` 是否支持音频输入的对话接口（请求格式以实测为准，不预设）
-- [ ] 记录：转写质量对照、单窗耗时、显存占用；与现状基线（转写 2m21s）对比
-- [ ] 决策点：若上游版音频不可用，转 llama.cpp-omni 分支重复本阶段；两边都不通则停在 PyTorch 路线并复盘
+- [x] 服务端标准接口实测（Comni 内置 omni fork 服务器，Q4_K_M + 视觉投影器）：纯文本对话可用（约 69 tok/s，思考内容占生成，关思考参数对该模板未生效）；音频输入不支持（服务端报错需 mmproj，挂音频投影器仍不通）；图像输入导致连接中断 `[实测]`
+- [x] 服务端 omni 流式接口实测（全组件挂载：LLM+APM+VPM+TTS+Token2Wav，显存约 13.5GB）：`omni_init` 成功；按 1 秒切片预填充 antigravity 10–20s 音频：首段解码 140 秒只输出重复乱码并喂给 TTS（产出 296 个语音文件，内容同为乱码循环），第二段解码无输出流不关闭，第三段预填充超时——流式会话语义不适合批量转写，同步调用会死锁 `[实测]`
+- [x] 命令行形态：Comni 安装包未带 `llama-omni-cli` / `llama-mtmd-cli`，未测；如需验证批量CLI模式，须自编译 tc-mb fork（工具链阶段 1 已就绪）`[待验证]`
+- [x] 对照基线：同一样本 PyTorch 版 10 秒窗转写约 23 秒出正常英文文本；服务端文本约 69 tok/s `[实测]`
+- [ ] 决策点（待定）：HTTP 两条路（标准接口音频不支持、流式接口批量转写不可用）均不通，仅剩自编译 fork 的 CLI 批量模式未验证——由负责人定夺“继续验证 CLI 或停在现行 PyTorch 路线”
 
 ### 阶段 3：常驻服务化
 - [ ] 编写 Windows 启动/停止脚本（放 `scripts/llama/`，沿用现有 start/stop 模式）：CUDA 构建产物 + 上述两个 GGUF，端口、上下文长度、GPU 层数参数定版
