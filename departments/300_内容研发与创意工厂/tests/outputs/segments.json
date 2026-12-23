@@ -1,38 +1,63 @@
 {
-  "audio_path": "C:\\Users\\FX\\Projects\\p05-workflow\\data\\jobs\\p05_20261221_001604_a382a0c5\\audio.wav",
   "language": "en",
-  "language_probability": 1,
-  "duration": 39.993,
+  "language_probability": null,
+  "engine": "minicpm-o-4_5-gptq-audio-windows",
+  "window_sec": 10.0,
   "segments": [
     {
       "id": 1,
-      "start": 0.78,
-      "end": 6.78,
-      "text": "Five of the suspects who were arrested were the former J.A. officer, Abe Ryo."
+      "start": 0.0,
+      "end": 10.0,
+      "text": "Google anti gravity"
     },
     {
       "id": 2,
-      "start": 6.78,
-      "end": 15.06,
-      "text": "According to the police, the man in the 3rd floor of Hirosaki-Chu-Ton-Chi, Rikujo-J.A.,"
+      "start": 10.0,
+      "end": 20.0,
+      "text": "is now available as a native mobile app built from the ground up for Android and iOS so you can build and manage your agents from anywhere. Everything is clear at a glance and built for quick"
     },
     {
       "id": 3,
-      "start": 15.06,
-      "end": 24.06,
-      "text": "was immediately taken to the hospital after a fatal operation in September in Nagano Prefecture, Matsumoto City."
+      "start": 20.0,
+      "end": 30.0,
+      "text": "You can straight into a dashboard that shows what's running, what's done and what needs your input and push notifications make sure you can steer and unblock your agents."
     },
     {
       "id": 4,
-      "start": 24.06,
-      "end": 30.06,
-      "text": "According to the investigation, some of the suspects were investigated in front of the police"
+      "start": 30.0,
+      "end": 40.0,
+      "text": "No matter where you are, whether your work runs locally or remotely, it all lives in one place. Kick off remote agents with no laptop required. Check live app previews right inside the app."
     },
     {
       "id": 5,
-      "start": 30.06,
-      "end": 40.06,
-      "text": "and were told that they didn't want to go to the hospital because they were worried about their family."
+      "start": 40.0,
+      "end": 50.0,
+      "text": "And connect tools like Gmail, Docs, and Sheets, or pair with your anti-gravity desktop app or CLI to steer heavier builds. With the mobile app, you can develop and test from"
+    },
+    {
+      "id": 6,
+      "start": 50.0,
+      "end": 60.0,
+      "text": "Connect GitHub repos, track progress with easy to follow checklists, inspect syntax highlighted code diffs, leave inline comments on your plans and"
+    },
+    {
+      "id": 7,
+      "start": 60.0,
+      "end": 70.0,
+      "text": "Approve or deny terminal commands from anywhere. And with our Google Cloud integration, you can now deploy, manage, and scale straight from any gravity. You can keep building wherever you"
+    },
+    {
+      "id": 8,
+      "start": 70.0,
+      "end": 80.0,
+      "text": "With full control right in your pocket, download the Google anti gravity mobile app today."
+    },
+    {
+      "id": 9,
+      "start": 80.0,
+      "end": 80.873,
+      "text": "I'm sorry."
     }
-  ]
+  ],
+  "_detected_language_normalized": "en"
 }

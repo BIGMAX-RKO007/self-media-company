@@ -34,6 +34,9 @@ class Settings:
     jobs_dir: Path = Path(_env("P05_JOBS_DIR", str(Path(__file__).resolve().parents[1] / "data" / "jobs")))
     whisper_model: str = _env("P05_WHISPER_MODEL", "small")
     whisper_compute_type: str = _env("P05_WHISPER_COMPUTE_TYPE", "int8")
+    # Perception engine: "omni" (MiniCPM-o audio-only windows, GPU venv) or "whisper".
+    transcribe_engine: str = _env("P05_TRANSCRIBE_ENGINE", "omni")
+    omni_window: float = float(_env("P05_OMNI_WINDOW", "10"))
 
     @property
     def python_exe(self) -> str:
@@ -96,6 +99,33 @@ class Settings:
     @property
     def whisper_script(self) -> Path:
         return self._find_script("whisper_transcribe.py", ("llama", "910"))
+
+    @property
+    def omni_python(self) -> str:
+        """Python of the dedicated MiniCPM-o GPU env (has torch/transformers/gptqmodel)."""
+        override = os.getenv("P05_OMNI_PYTHON")
+        if override:
+            return override
+        candidate = Path.home() / "Software" / "minicpm-o-gpu-env" / ".venv" / "Scripts" / "python.exe"
+        if candidate.exists():
+            return str(candidate)
+        return self.python_exe
+
+    @property
+    def omni_script(self) -> Path:
+        return Path(__file__).resolve().parent / "omni_transcribe.py"
+
+    @property
+    def omni_translate_script(self) -> Path:
+        return Path(__file__).resolve().parent / "omni_translate.py"
+
+    @property
+    def omni_model(self) -> str:
+        return _env("P05_OMNI_MODEL", r"C:\Users\FX\Models\MiniCPM-o-4_5-GPTQ")
+
+    @property
+    def llama_start_script(self) -> Path:
+        return self._find_script("start-llama.ps1", ("llama", "910"))
 
     @property
     def preprocess_script(self) -> Path:

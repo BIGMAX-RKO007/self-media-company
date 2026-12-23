@@ -121,23 +121,44 @@ def extract_audio(local_video: Path, job_dir: Path, job_id: str) -> Path:
     return audio_path
 
 
-@task(name="p05-whisper-transcribe")
-def whisper_transcribe(audio_path: Path, job_dir: Path, source_lang: str, job_id: str) -> Path:
-    _log(job_id, "Stage: whisper transcribe")
-    update_job(job_id, status="running", stage="whisper_transcribe")
-    script = settings.whisper_script
-    if not script.exists():
-        raise FileNotFoundError(f"whisper_transcribe.py not found: {script}")
+@task(name="p05-transcribe")
+def transcribe(audio_path: Path, job_dir: Path, source_lang: str, job_id: str, engine: str | None = None) -> Path:
+    """Perception layer: audio -> segments.json. Engine is pluggable via settings.
+
+    - omni (default): MiniCPM-o audio-only time-window transcription, run with
+      the dedicated GPU venv python (settings.omni_python).
+    - whisper: legacy faster-whisper script (kept as fallback, not in main chain).
+    """
+    engine = (engine or settings.transcribe_engine or "omni").strip().lower()
     out_path = job_dir / "segments.json"
-    whisper_lang = "auto" if (not source_lang or source_lang == "auto" or source_lang == "und") else source_lang
-    cmd = [settings.python_exe, str(script), "--audio", str(audio_path), "--out", str(out_path), "--lang", whisper_lang]
+    if engine == "omni":
+        _log(job_id, f"Stage: omni audio transcribe (window={settings.omni_window}s, audio-only)")
+        update_job(job_id, status="running", stage="omni_transcribe")
+        script = settings.omni_script
+        if not script.exists():
+            raise FileNotFoundError(f"omni_transcribe.py not found: {script}")
+        cmd = [
+            settings.omni_python, str(script),
+            "--audio", str(audio_path), "--out", str(out_path),
+            "--window", str(settings.omni_window), "--model", str(settings.omni_model),
+        ]
+    elif engine == "whisper":
+        _log(job_id, "Stage: whisper transcribe")
+        update_job(job_id, status="running", stage="whisper_transcribe")
+        script = settings.whisper_script
+        if not script.exists():
+            raise FileNotFoundError(f"whisper_transcribe.py not found: {script}")
+        whisper_lang = "auto" if (not source_lang or source_lang == "auto" or source_lang == "und") else source_lang
+        cmd = [settings.python_exe, str(script), "--audio", str(audio_path), "--out", str(out_path), "--lang", whisper_lang]
+    else:
+        raise RuntimeError(f"Unknown transcribe engine: {engine} (expected 'omni' or 'whisper')")
     _run_cmd(cmd, job_id)
     if not out_path.exists():
         raise RuntimeError("segments.json not created")
     data = _read_json(out_path)
     segs = data.get("segments", [])
     detected = data.get("language") or source_lang or "auto"
-    # If source was auto, adopt whisper-detected language for translation direction
+    # If source was auto, adopt engine-detected language for translation direction
     if source_lang in (None, "", "auto", "und"):
         norm = _normalize_lang(detected)
         # but keep auto only if detection missing
@@ -145,9 +166,9 @@ def whisper_transcribe(audio_path: Path, job_dir: Path, source_lang: str, job_id
             # write back into a sidecar for pipeline to read via return? handled by caller
             data["_detected_language_normalized"] = norm
             _write_json(out_path, data)
-    _log(job_id, f"Transcribed segments: {len(segs)} (lang={detected})")
+    _log(job_id, f"Transcribed segments: {len(segs)} (lang={detected}, engine={engine})")
     if len(segs) == 0:
-        raise RuntimeError("Whisper produced 0 segments")
+        raise RuntimeError(f"{engine} produced 0 segments")
     return out_path
 
 
@@ -169,6 +190,32 @@ def preprocess_segments(segments_path: Path, job_dir: Path, job_id: str) -> Path
     data = _read_json(out_path)
     _log(job_id, f"Batches prepared: {data.get('total_batches')} (segments={data.get('total_segments')})")
     return out_path
+
+
+def _ensure_llama_server(job_id: str) -> None:
+    """Translation depends on a local llama.cpp server. If it is not healthy,
+    auto-start it via the production start script so one command stays one command."""
+    health_url = settings.llama_url.split("/v1/chat/completions")[0] + "/health"
+    try:
+        with urllib.request.urlopen(health_url, timeout=3) as resp:
+            if resp.status == 200:
+                return
+    except Exception:
+        pass
+    _log(job_id, "llama.cpp not healthy; auto-starting via start-llama.ps1")
+    script = settings.llama_start_script
+    if not script.exists():
+        raise RuntimeError(f"llama.cpp is down and start script not found: {script}")
+    _run_cmd(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(script)], job_id)
+    try:
+        with urllib.request.urlopen(health_url, timeout=5) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"llama.cpp health check failed after start: {health_url}")
+    except Exception as e:
+        if isinstance(e, RuntimeError):
+            raise
+        raise RuntimeError(f"llama.cpp still unreachable after auto-start: {e}") from e
+    _log(job_id, "llama.cpp healthy")
 
 
 def _translate_batch_llama(lines: list[str], source_lang: str, target_lang: str) -> list[str]:
@@ -220,9 +267,30 @@ def _translate_batch_llama(lines: list[str], source_lang: str, target_lang: str)
 
 
 @task(name="p05-translate-batches", retries=1, retry_delay_seconds=5)
-def translate_batches(batches_path: Path, job_dir: Path, source_lang: str, target_lang: str, job_id: str) -> Path:
+def translate_batches(batches_path: Path, job_dir: Path, source_lang: str, target_lang: str, job_id: str, engine: str | None = None) -> Path:
+    engine = (engine or settings.transcribe_engine or "omni").strip().lower()
+    if engine == "omni":
+        # Same omni model does language too: no external llama.cpp dependency.
+        _log(job_id, f"Stage: translate batches ({source_lang} -> {target_lang}) via omni model")
+        update_job(job_id, status="running", stage="translate_batches")
+        script = settings.omni_translate_script
+        if not script.exists():
+            raise FileNotFoundError(f"omni_translate.py not found: {script}")
+        out_path = job_dir / "translated.json"
+        cmd = [
+            settings.omni_python, str(script),
+            "--batches", str(batches_path), "--out", str(out_path),
+            "--source-lang", source_lang, "--target-lang", target_lang,
+            "--model", str(settings.omni_model),
+        ]
+        _run_cmd(cmd, job_id)
+        if not out_path.exists():
+            raise RuntimeError("translated.json not created by omni_translate")
+        _log(job_id, "Translation complete (omni)")
+        return out_path
     _log(job_id, f"Stage: translate batches ({source_lang} -> {target_lang}) via llama.cpp")
     update_job(job_id, status="running", stage="translate_batches")
+    _ensure_llama_server(job_id)
     batches = _read_json(batches_path)
     items = batches.get("batches", [])
     results = []
@@ -330,7 +398,7 @@ def _export_to_output_dir(job_dir: Path, output_dir: Path, artifacts: dict[str, 
 
 
 @flow(name="p05-subtitle-hardsub-pipeline", log_prints=True)
-def p05_pipeline(video_path: str, output_dir: str, job_id: str, job_work_dir: str | None = None) -> dict[str, Any]:
+def p05_pipeline(video_path: str, output_dir: str, job_id: str, job_work_dir: str | None = None, transcribe_engine: str | None = None) -> dict[str, Any]:
     work_dir = Path(job_work_dir) if job_work_dir else (settings.jobs_dir / job_id)
     work_dir.mkdir(parents=True, exist_ok=True)
     out_dir = Path(output_dir)
@@ -340,6 +408,7 @@ def p05_pipeline(video_path: str, output_dir: str, job_id: str, job_work_dir: st
     _log(job_id, f"Pipeline start. job_id={job_id}")
     _log(job_id, f"Input: {video_path}")
     _log(job_id, f"Output dir: {out_dir}")
+    _log(job_id, f"Transcribe engine: {transcribe_engine or settings.transcribe_engine}")
 
     src = resolve_and_download(video_path, work_dir, job_id)
     local_video = Path(src["local_video_path"])
@@ -347,9 +416,9 @@ def p05_pipeline(video_path: str, output_dir: str, job_id: str, job_work_dir: st
     target_lang = src.get("target_lang") or _target_lang_for(source_lang)
 
     audio = extract_audio(local_video, work_dir, job_id)
-    segments = whisper_transcribe(audio, work_dir, source_lang, job_id)
+    segments = transcribe(audio, work_dir, source_lang, job_id, engine=transcribe_engine)
 
-    # Prefer the language Whisper actually detected over ffprobe metadata.
+    # Prefer the language the transcribe engine actually detected over ffprobe metadata.
     seg_data = _read_json(segments)
     detected_lang = (
         seg_data.get("_detected_language_normalized")
@@ -359,12 +428,12 @@ def p05_pipeline(video_path: str, output_dir: str, job_id: str, job_work_dir: st
     if detected_lang:
         detected_norm = _normalize_lang(str(detected_lang))
         if detected_norm != "auto":
-            _log(job_id, f"Using Whisper detected language: {detected_norm} (previous: {source_lang})")
+            _log(job_id, f"Using detected language: {detected_norm} (previous: {source_lang})")
             source_lang = detected_norm
             target_lang = _target_lang_for(source_lang)
 
     batches = preprocess_segments(segments, work_dir, job_id)
-    translated = translate_batches(batches, work_dir, source_lang, target_lang, job_id)
+    translated = translate_batches(batches, work_dir, source_lang, target_lang, job_id, engine=transcribe_engine)
     srt = assemble_srt(translated, work_dir, job_id)
     hardsub = burn_hardsub(local_video, srt, work_dir, job_id)
 

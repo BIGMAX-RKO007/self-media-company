@@ -16,7 +16,7 @@ def _new_job_id() -> str:
     return f"p05_{ts}_{uuid.uuid4().hex[:8]}"
 
 
-def launch_job(video_path: str, output_dir: str | None = None) -> dict:
+def launch_job(video_path: str, output_dir: str | None = None, transcribe_engine: str | None = None) -> dict:
     video_path = (video_path or "").strip()
     if not video_path:
         raise ValueError("video_path is required")
@@ -34,6 +34,7 @@ def launch_job(video_path: str, output_dir: str | None = None) -> dict:
                 output_dir=out_dir,
                 job_id=job_id,
                 job_work_dir=str(settings.jobs_dir / job_id),
+                transcribe_engine=transcribe_engine,
             )
             append_log(job_id, "Background worker finished successfully")
             update_job(job_id, status="succeeded", stage="completed", result=result, error=None, finished_at=datetime.now().astimezone().isoformat(timespec="seconds"))
@@ -49,7 +50,7 @@ def launch_job(video_path: str, output_dir: str | None = None) -> dict:
     return job
 
 
-def run_job_sync(video_path: str, output_dir: str | None = None) -> dict:
+def run_job_sync(video_path: str, output_dir: str | None = None, transcribe_engine: str | None = None) -> dict:
     """CLI helper: run in foreground (still records job)."""
     video_path = (video_path or "").strip()
     if not video_path:
@@ -59,7 +60,7 @@ def run_job_sync(video_path: str, output_dir: str | None = None) -> dict:
     create_job(job_id=job_id, video_path=video_path, output_dir=out_dir)
     update_job(job_id, status="running", stage="starting", started_at=datetime.now().astimezone().isoformat(timespec="seconds"))
     try:
-        result = p05_pipeline(video_path=video_path, output_dir=out_dir, job_id=job_id, job_work_dir=str(settings.jobs_dir / job_id))
+        result = p05_pipeline(video_path=video_path, output_dir=out_dir, job_id=job_id, job_work_dir=str(settings.jobs_dir / job_id), transcribe_engine=transcribe_engine)
         update_job(job_id, status="succeeded", stage="completed", result=result, error=None, finished_at=datetime.now().astimezone().isoformat(timespec="seconds"))
         return {"job_id": job_id, "status": "succeeded", "result": result}
     except Exception as e:
