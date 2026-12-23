@@ -1,1 +1,5 @@
 __pycache__/
+
+# 视频制作产物不入仓：只提交文档/代码/脚本等可复现信息，产物由流水线随时生成
+departments/300_*/tests/outputs/
+departments/300_*/tests/videos/*.mp4
