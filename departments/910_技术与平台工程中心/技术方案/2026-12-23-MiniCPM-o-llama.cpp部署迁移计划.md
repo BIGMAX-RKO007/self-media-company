@@ -61,10 +61,10 @@
 - [ ] 确认 PyTorch 现行路径保持可运行（回退基线），不做任何改动
 
 ### 阶段 1：Windows CUDA 构建工具链
-- [ ] 安装 VS Build Tools（含 C++ 生成工具）与 CUDA Toolkit（版本须与驱动 617.42、目标 llama.cpp 分支要求兼容，安装前先核对官方要求）`[待验证]`
-- [ ] 克隆 llama.cpp 源码到仓库之外（如 `C:\Users\FX\Software\llama.cpp\omni`）
-- [ ] 定版决策：上游 `ggml-org/llama.cpp`（Cookbook llama.cpp 页路线）与 OpenBMB llama.cpp-omni 分支，二选一的依据是阶段 2 的音频能力实测 `[待验证]`
-- [ ] CMake CUDA 构建（`-DGGML_CUDA=ON`），产出 `llama-server` / `llama-mtmd-cli`，记录构建日志与版本
+- [x] 安装 VS Build Tools（含 C++ 生成工具）与 CUDA Toolkit：2026-12-23 已装 VS BuildTools 2022（17.14.47，VCTools+CMake 组件）与 CUDA Toolkit 12.8（12.8.93，sm120 需要 ≥12.8，驱动 617.42 支持）；已验证 `nvcc --version` 与 vswhere/MSVC 14.44 可用 `[实测]`
+- [x] 克隆 llama.cpp 源码到仓库之外：上游 `ggml-org/llama.cpp` master（`b580dc1`）已克隆至 `Software\llama.cpp\omni-src`（参考用）
+- [x] 定版（阶段 1 先行路线）：先用 Comni 预编译包验证（tc-mb/llama.cpp-omni Releases v1.0.22，Windows 安装包 538MB），自编译上游/fork 作为后备；最终定版依据阶段 2 音频实测 `[待验证]`
+- [x] CUDA 二进制产出（预编译路线）：Comni 内置 CUDA 版 `llama-server.exe`（含 ggml-cuda/cublas DLL、自带 omni 流式接口）；已用阶段 0 的 Q4_K_M 模型实际启动验证：`/health` 200、显存约 6.8GB（日志在 `Software\llama.cpp\logs\omni-server-19080.*.log`）`[实测]`；自编译 CMake 构建未执行（工具链已就绪，需要时再编）
 
 ### 阶段 2：音频能力实测（决定接口形态）
 - [ ] 命令行形态验证：`llama-mtmd-cli` 对 16kHz wav 的音频输入参数与输出（与 PyTorch 版同一 antigravity 样本、同一 10 秒窗提示词对照）
