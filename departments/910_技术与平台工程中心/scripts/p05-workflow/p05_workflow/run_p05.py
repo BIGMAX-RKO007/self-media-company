@@ -13,8 +13,8 @@ def main() -> int:
     src.add_argument("--url", help="Video URL (YouTube/X/Twitter/direct URL)")
     src.add_argument("--path", help="Local video file path")
     parser.add_argument("--output-dir", default=None, help="Output directory (default: configured P05 output dir)")
-    parser.add_argument("--engine", choices=["omni", "whisper"], default=None,
-                        help="Transcribe engine (default: configured, currently omni audio-windows)")
+    parser.add_argument("--engine", choices=["llamacpp", "omni", "whisper"], default=None,
+                        help="Transcribe engine (default: configured llamacpp full-omni service; omni/whisper are fallbacks)")
     parser.add_argument("--json", action="store_true", help="Print final result as JSON")
     args = parser.parse_args()
 

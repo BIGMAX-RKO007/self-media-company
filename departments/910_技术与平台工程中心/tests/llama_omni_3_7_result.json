@@ -1,0 +1,191 @@
+{
+  "wav_count": 26,
+  "total_duration_s": 25.44,
+  "non_silent_count": 26,
+  "all_duration_gt_0": true,
+  "mechanical_pass": true,
+  "files": [
+    {
+      "file": "wav_0.wav",
+      "bytes": 40364,
+      "duration_s": 0.84,
+      "mean_volume_db": -26.7,
+      "max_volume_db": -12.8
+    },
+    {
+      "file": "wav_1.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.2,
+      "max_volume_db": -10.3
+    },
+    {
+      "file": "wav_2.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -24.2,
+      "max_volume_db": -12.6
+    },
+    {
+      "file": "wav_3.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -25.1,
+      "max_volume_db": -10.6
+    },
+    {
+      "file": "wav_4.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.8,
+      "max_volume_db": -11.3
+    },
+    {
+      "file": "wav_5.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -22.9,
+      "max_volume_db": -6.6
+    },
+    {
+      "file": "wav_6.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -26.3,
+      "max_volume_db": -13.8
+    },
+    {
+      "file": "wav_7.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -42.8,
+      "max_volume_db": -24.4
+    },
+    {
+      "file": "wav_8.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -21.8,
+      "max_volume_db": -6.4
+    },
+    {
+      "file": "wav_9.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -22.3,
+      "max_volume_db": -10.7
+    },
+    {
+      "file": "wav_10.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.3,
+      "max_volume_db": -9.7
+    },
+    {
+      "file": "wav_11.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -21.7,
+      "max_volume_db": -7.5
+    },
+    {
+      "file": "wav_12.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -28.9,
+      "max_volume_db": -9.9
+    },
+    {
+      "file": "wav_13.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.4,
+      "max_volume_db": -5.2
+    },
+    {
+      "file": "wav_14.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -20.7,
+      "max_volume_db": -7.0
+    },
+    {
+      "file": "wav_15.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.1,
+      "max_volume_db": -11.1
+    },
+    {
+      "file": "wav_16.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -22.8,
+      "max_volume_db": -9.5
+    },
+    {
+      "file": "wav_17.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.8,
+      "max_volume_db": -10.9
+    },
+    {
+      "file": "wav_18.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -38.7,
+      "max_volume_db": -19.0
+    },
+    {
+      "file": "wav_19.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -21.5,
+      "max_volume_db": -4.9
+    },
+    {
+      "file": "wav_20.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -22.8,
+      "max_volume_db": -7.4
+    },
+    {
+      "file": "wav_21.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -25.2,
+      "max_volume_db": -6.4
+    },
+    {
+      "file": "wav_22.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -22.4,
+      "max_volume_db": -8.9
+    },
+    {
+      "file": "wav_23.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.4,
+      "max_volume_db": -12.0
+    },
+    {
+      "file": "wav_24.wav",
+      "bytes": 48044,
+      "duration_s": 1.0,
+      "mean_volume_db": -23.9,
+      "max_volume_db": -8.2
+    },
+    {
+      "file": "wav_25.wav",
+      "bytes": 28844,
+      "duration_s": 0.6,
+      "mean_volume_db": -35.1,
+      "max_volume_db": -19.2
+    }
+  ]
+}

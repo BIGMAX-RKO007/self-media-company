@@ -13,6 +13,7 @@ from prefect import flow, task, get_run_logger
 
 from .config import settings
 from .jobs import append_log, update_job
+from . import llamacpp_omni
 
 
 def _log(job_id: str, msg: str) -> None:
@@ -125,13 +126,34 @@ def extract_audio(local_video: Path, job_dir: Path, job_id: str) -> Path:
 def transcribe(audio_path: Path, job_dir: Path, source_lang: str, job_id: str, engine: str | None = None) -> Path:
     """Perception layer: audio -> segments.json. Engine is pluggable via settings.
 
-    - omni (default): MiniCPM-o audio-only time-window transcription, run with
-      the dedicated GPU venv python (settings.omni_python).
+    - llamacpp (default): MiniCPM-o full-omni HTTP service (same service does
+      transcription and translation, no PyTorch subprocess).
+    - omni: MiniCPM-o audio-only time-window transcription via GPU venv (fallback).
     - whisper: legacy faster-whisper script (kept as fallback, not in main chain).
     """
-    engine = (engine or settings.transcribe_engine or "omni").strip().lower()
+    engine = (engine or settings.transcribe_engine or "llamacpp").strip().lower()
     out_path = job_dir / "segments.json"
-    if engine == "omni":
+    if engine == "llamacpp":
+        _log(job_id, f"Stage: llamacpp omni audio transcribe (window={settings.omni_window}s, {settings.llamacpp_base_url})")
+        update_job(job_id, status="running", stage="llamacpp_transcribe")
+        _ensure_llamacpp_service(job_id)
+        llamacpp_omni.transcribe_audio(
+            audio_path, out_path, settings.omni_window, job_id,
+            log=lambda msg: _log(job_id, msg))
+        if not out_path.exists():
+            raise RuntimeError("segments.json not created by llamacpp_omni")
+        data = _read_json(out_path)
+        segs = data.get("segments", [])
+        detected = data.get("language") or source_lang or "auto"
+        norm = _normalize_lang(detected)
+        if source_lang in (None, "", "auto", "und") and norm != "auto":
+            data["_detected_language_normalized"] = norm
+            _write_json(out_path, data)
+        _log(job_id, f"Transcribed segments: {len(segs)} (lang={detected}, engine={engine})")
+        if len(segs) == 0:
+            raise RuntimeError(f"{engine} produced 0 segments")
+        return out_path
+    elif engine == "omni":
         _log(job_id, f"Stage: omni audio transcribe (window={settings.omni_window}s, audio-only)")
         update_job(job_id, status="running", stage="omni_transcribe")
         script = settings.omni_script
@@ -151,7 +173,7 @@ def transcribe(audio_path: Path, job_dir: Path, source_lang: str, job_id: str, e
         whisper_lang = "auto" if (not source_lang or source_lang == "auto" or source_lang == "und") else source_lang
         cmd = [settings.python_exe, str(script), "--audio", str(audio_path), "--out", str(out_path), "--lang", whisper_lang]
     else:
-        raise RuntimeError(f"Unknown transcribe engine: {engine} (expected 'omni' or 'whisper')")
+        raise RuntimeError(f"Unknown transcribe engine: {engine} (expected 'llamacpp', 'omni' or 'whisper')")
     _run_cmd(cmd, job_id)
     if not out_path.exists():
         raise RuntimeError("segments.json not created")
@@ -192,30 +214,40 @@ def preprocess_segments(segments_path: Path, job_dir: Path, job_id: str) -> Path
     return out_path
 
 
-def _ensure_llama_server(job_id: str) -> None:
-    """Translation depends on a local llama.cpp server. If it is not healthy,
-    auto-start it via the production start script so one command stays one command."""
-    health_url = settings.llama_url.split("/v1/chat/completions")[0] + "/health"
+def _ensure_service(job_id: str, health_url: str, start_script: Path, label: str) -> None:
+    """Ensure a local llama.cpp service is healthy; else auto-start via its
+    production start script so one command stays one command."""
     try:
         with urllib.request.urlopen(health_url, timeout=3) as resp:
             if resp.status == 200:
+                _log(job_id, f"{label} already healthy at {health_url}")
                 return
     except Exception:
         pass
-    _log(job_id, "llama.cpp not healthy; auto-starting via start-llama.ps1")
-    script = settings.llama_start_script
-    if not script.exists():
-        raise RuntimeError(f"llama.cpp is down and start script not found: {script}")
-    _run_cmd(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(script)], job_id)
+    _log(job_id, f"{label} not healthy; auto-starting via {start_script.name}")
+    if not start_script.exists():
+        raise RuntimeError(f"{label} is down and start script not found: {start_script}")
+    _run_cmd(["powershell", "-ExecutionPolicy", "Bypass", "-File", str(start_script)], job_id)
     try:
         with urllib.request.urlopen(health_url, timeout=5) as resp:
             if resp.status != 200:
-                raise RuntimeError(f"llama.cpp health check failed after start: {health_url}")
+                raise RuntimeError(f"{label} health check failed after start: {health_url}")
     except Exception as e:
         if isinstance(e, RuntimeError):
             raise
-        raise RuntimeError(f"llama.cpp still unreachable after auto-start: {e}") from e
-    _log(job_id, "llama.cpp healthy")
+        raise RuntimeError(f"{label} still unreachable after auto-start: {e}") from e
+    _log(job_id, f"{label} healthy")
+
+
+def _ensure_llamacpp_service(job_id: str) -> None:
+    _ensure_service(job_id, settings.llamacpp_health_url,
+                    settings.llamacpp_start_script, "llamacpp full-omni service")
+
+
+def _ensure_llama_server(job_id: str) -> None:
+    """Legacy translation service (:8080), used only by the whisper fallback path."""
+    health_url = settings.llama_url.split("/v1/chat/completions")[0] + "/health"
+    _ensure_service(job_id, health_url, settings.llama_start_script, "llama.cpp (:8080)")
 
 
 def _translate_batch_llama(lines: list[str], source_lang: str, target_lang: str) -> list[str]:
@@ -268,7 +300,19 @@ def _translate_batch_llama(lines: list[str], source_lang: str, target_lang: str)
 
 @task(name="p05-translate-batches", retries=1, retry_delay_seconds=5)
 def translate_batches(batches_path: Path, job_dir: Path, source_lang: str, target_lang: str, job_id: str, engine: str | None = None) -> Path:
-    engine = (engine or settings.transcribe_engine or "omni").strip().lower()
+    engine = (engine or settings.transcribe_engine or "llamacpp").strip().lower()
+    out_path = job_dir / "translated.json"
+    if engine == "llamacpp":
+        _log(job_id, f"Stage: translate batches ({source_lang} -> {target_lang}) via llamacpp omni service")
+        update_job(job_id, status="running", stage="translate_batches")
+        _ensure_llamacpp_service(job_id)
+        llamacpp_omni.translate_batches(
+            batches_path, out_path, source_lang, target_lang, job_id,
+            log=lambda msg: _log(job_id, msg))
+        if not out_path.exists():
+            raise RuntimeError("translated.json not created by llamacpp_omni")
+        _log(job_id, "Translation complete (llamacpp omni)")
+        return out_path
     if engine == "omni":
         # Same omni model does language too: no external llama.cpp dependency.
         _log(job_id, f"Stage: translate batches ({source_lang} -> {target_lang}) via omni model")

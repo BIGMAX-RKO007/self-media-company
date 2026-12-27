@@ -34,9 +34,14 @@ class Settings:
     jobs_dir: Path = Path(_env("P05_JOBS_DIR", str(Path(__file__).resolve().parents[1] / "data" / "jobs")))
     whisper_model: str = _env("P05_WHISPER_MODEL", "small")
     whisper_compute_type: str = _env("P05_WHISPER_COMPUTE_TYPE", "int8")
-    # Perception engine: "omni" (MiniCPM-o audio-only windows, GPU venv) or "whisper".
-    transcribe_engine: str = _env("P05_TRANSCRIBE_ENGINE", "omni")
+    # Perception engine: "llamacpp" (MiniCPM-o full-omni HTTP service, default target),
+    # "omni" (PyTorch GPU venv, fallback), or "whisper" (legacy fallback).
+    transcribe_engine: str = _env("P05_TRANSCRIBE_ENGINE", "llamacpp")
     omni_window: float = float(_env("P05_OMNI_WINDOW", "10"))
+    # Pinned MiniCPM-o 4.5 llama.cpp CUDA full-omni service (stage 3B).
+    llamacpp_base_url: str = _env("P05_LLAMACPP_BASE_URL", "http://127.0.0.1:19080")
+    llamacpp_model_dir: str = _env("P05_LLAMACPP_MODEL_DIR", r"C:\Users\FX\Models\MiniCPM-o-4_5-gguf")
+    llamacpp_model_file: str = _env("P05_LLAMACPP_MODEL_FILE", "MiniCPM-o-4_5-Q4_K_M.gguf")
 
     @property
     def python_exe(self) -> str:
@@ -126,6 +131,18 @@ class Settings:
     @property
     def llama_start_script(self) -> Path:
         return self._find_script("start-llama.ps1", ("llama", "910"))
+
+    @property
+    def llamacpp_health_url(self) -> str:
+        return self.llamacpp_base_url.rstrip("/") + "/health"
+
+    @property
+    def llamacpp_start_script(self) -> Path:
+        return self._find_script("start-llama-omni.ps1", ("llama", "910"))
+
+    @property
+    def llamacpp_model_path(self) -> Path:
+        return Path(self.llamacpp_model_dir) / self.llamacpp_model_file
 
     @property
     def preprocess_script(self) -> Path:

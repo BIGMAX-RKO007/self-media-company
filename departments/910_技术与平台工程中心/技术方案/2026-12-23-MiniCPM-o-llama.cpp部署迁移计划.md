@@ -77,6 +77,7 @@
 ### 阶段 3：能力隔离测试与常驻服务定版（循序渐进，一步一确认）
 
 > 执行纪律：一步一测、测完汇报、确认后再走下一步；每步独立启动配置；失败即停并留证，不连带测下一步；标准接口与 omni 流式接口绝不在同一会话混用（阶段 2 崩溃教训：`omni_init` 清 KV 后标准接口复用旧缓存触发断言）。
+> **2026-12-24 用户追加约定**：3.6 之后的测试全程保持全模态（omni）模式，**不重启服务**（当前实例 PID 24068，见 `2026-12-24-阶段3全模态实测记录.md`）；3.8 的串行验证改在全模态下做，不切标准模式。
 
 #### 测试 3.0 基线启动
 - **测什么**：服务干净启动、健康端点、空载显存/功耗/温度基线。
@@ -121,29 +122,41 @@
 - **为什么测**：标准接口视觉已失败，视觉能力只能走 omni 流式路验证。
 - **怎么测**：单步执行，记录解码文本与画面内容是否相符。
 - **期待效果**：描述对得上画面为通；对不上或无输出则留证。
+- **执行记录（2026-12-24）**：**通过** `[实测]`。干净重启服务（`--ctx-size 4096 --n-gpu-layers 99 --repeat-penalty 1.05 --temp 0.7`，空载 6.8GB / 8.1W / 33℃）后按 3.5 协议 `omni_init` → `break` → `update_session_config` → 分开预填充静音 1s wav（cnt=0）+ 自绘蓝天草地红房子／太阳／树场景图 640×480（cnt=1）+ 文本指令（cnt=2）→ `decode` 单步（5.52s，10 个 SSE 事件，正常 `stop`）。解码正文：“It is a simple image showing that there's sky, ground, some green trees, a house, and the sun. The color of this picture uses red, blue, yellow and other colors. There are three white squares on one side of it which appear to be windows. I see a circle in front as well. The image looks like an animation or cartoon style.” 主体元素（天空、草地、树、房子、太阳、卡通风格）均与画面相符；细节计数略有偏差（两扇窗说成三块白方块），不影响视觉通路判定。测试后 `/health` 200。脚本：`scripts/llama/test_3_6.py`；完整数据与原文见 `2026-12-24-阶段3全模态实测记录.md` 与 `tests/llama_omni_3_6_result.json`。
 
 #### 测试 3.7 语音输出机械验证
 - **测什么**：测试 3.5/3.6 中若模型产生说话内容，检查 TTS 输出 wav 的数量、时长与音量。
 - **为什么测**：全组件挂载不等于语音链路真通；先验证机械产出（不评音质）。
 - **怎么测**：扫描输出目录 wav 文件，用 `ffprobe` 看时长、ffmpeg 音量检测看是否静音。
 - **期待效果**：wav 时长大于 0 且非静音为机械通；内容若为乱码循环则如实记录“机械通、内容废”。
+- **执行记录（2026-12-24）**：**机械通** `[实测]`。测试 3.6 同会话产出 26 个 wav（`round_000/tts_wav/wav_0..25.wav`），总时长 25.44s，单个 0.6–1.0s；全部 26/26 非静音（mean -23~-35 dB，max -8~-19 dB，无乱码死循环特征）。未做主观音质/内容评测。明细见 `2026-12-24-阶段3全模态实测记录.md` 与 `tests/llama_omni_3_7_result.json`。
 
 #### 测试 3.8 会话重置与串行
-- **测什么**：同模式下重复初始化是否安全；标准模式下两个并发文本请求的完成顺序。
-- **为什么测**：常驻服务要连续接任务，必须先证明同模式重置不崩、并发不冲突。
-- **怎么测**：分两小步做——先重复 `omni_init` 再单步解码；再在标准模式下并发发两个请求看是否串行完成。
-- **期待效果**：重置成功无崩溃；并发请求按序完成无 500。
+- **测什么**：同模式下重复初始化是否安全；连续多轮会话的串行稳定性。
+- **为什么测**：常驻服务要连续接任务，必须先证明同模式重置不崩、连续调用不冲突。
+- **怎么测**（2026-12-24 调整为全模态单实例、不重启）：分两小步做——先在当前全模态实例上重复 `omni_init` 再单步解码；再连续发两轮完整 omni 会话（各自初始化+预填充+解码）看是否按序完成、无 5xx。
+- **期待效果**：重置成功无崩溃；连续会话按序完成无 5xx。
+- **执行记录（2026-12-24）**：**通过** `[实测]`（同一 PID 24068 全模态实例，全程不重启、不切标准接口）。重复 `omni_init` + 单步解码（4.04s / 0.89s）正确输出 “This simple drawing shows a red house, green field, and tree under blue sky with yellow sun.”；随后连续两轮完整 omni 会话分别正确回答房子颜色（red）与太阳（bright yellow sun），各步均 200、测后 `/health` 200。脚本 `scripts/llama/test_3_8.py`，明细见 `2026-12-24-阶段3全模态实测记录.md` 与 `tests/llama_omni_3_8_result.json`。
 
 #### 测试 3.9 空闲常驻
 - **测什么**：服务空载放置 10 分钟的功耗、温度、显存变化。
 - **为什么测**：验证“常驻待命费不费电”这个实际疑虑，用数据说话。
-- **怎么测**：每 2 分钟采样一次 `nvidia-smi`，前后各查一次健康。
+- **怎么测**：在当前全模态常驻实例上每 2 分钟采样一次 `nvidia-smi`，前后各查一次健康（不重启）。
 - **期待效果**：功耗维持低位（<20W 量级）、温度平稳、显存不增长。
+- **执行记录（2026-12-24）**：**通过** `[实测]`（同一 PID 24068 全模态实例，不重启，10:31:38–10:41:38 每 2 分钟采样）。6/6 次 `/health` 200，功耗 7.58–7.83 W，温度 31.36→32.23 ℃（+0.87 ℃），显存 15387→15388 MiB（+1 MiB，无增长）。脚本 `scripts/llama/test_3_9.py`，明细见 `2026-12-24-阶段3全模态实测记录.md` 与 `tests/llama_omni_3_9_result.json`。
 
 #### 3B 常驻服务定版（能力测试通过后）
-- [ ] 编写 Windows 启动/停止脚本（放 `scripts/llama/`，沿用现有 start/stop 模式）：定版二进制、GGUF 组件集、端口、上下文长度、GPU 层数参数
-- [ ] 健康检查与就绪等待逻辑、单实例串行（FIFO）行为定版
-- [ ] 空闲功耗与显存占用实测结论回填本计划与环境基线表
+- [x] 编写 Windows 启动/停止脚本（放 `scripts/llama/`，沿用现有 start/stop 模式）：定版二进制、GGUF 组件集、端口、上下文长度、GPU 层数参数
+  - `scripts/llama/start-llama-omni.ps1`：定版参数 `--host 127.0.0.1 --port 19080 --model C:\Users\FX\Models\MiniCPM-o-4_5-gguf\MiniCPM-o-4_5-Q4_K_M.gguf --ctx-size 4096 --n-gpu-layers 99 --repeat-penalty 1.05 --temp 0.7`；全模态组件由 `omni_init` 从 `model_dir` 挂载（APM/VPM/TTS/Token2Wav），PID 文件 `C:\Users\FX\Software\llama.cpp\logs\llama-omni-19080.pid`，日志 `omni-19080.log` / `omni-19080.err.log`。2026-12-24 实测对运行中的 PID 24068 返回 `ALREADY RUNNING` 且未重启 `[实测]`
+  - `scripts/llama/stop-llama-omni.ps1`：只停 PID 文件或端口绑定且可执行路径匹配定版二进制的进程，不误杀其他端口实例；已通过 PowerShell 语法解析（未执行，保留当前服务）`[实测]`
+- [x] 健康检查与就绪等待逻辑、单实例串行（FIFO）行为定版
+  - 启动脚本轮询 `/health` 最多 120s（2s 间隔），健康后再静置 2s 等待内部 warmup 收敛；随后读 `/props` 打印 `total_slots`、`n_ctx`、`build_info`
+  - 单实例：PID 文件 + 端口所有者双检，健康实例不重启；异常实例须显式 `-Force` 才停止
+  - 串行：服务 `total_slots=1`（`/props` 实测），天然单槽 FIFO；标准/omni 两模式不混用（模式切换须由 stop + start 完成）
+  - 注：`/props` 的 `modalities.vision/audio` 在启动阶段为 `false` 属该 fork 预期行为，全模态是在 `omni_init` 时挂载的 `[实测]`
+- [x] 空闲功耗与显存占用实测结论回填本计划与环境基线表
+  - 空载（启动后）：6.8 GB / 8.10 W / 32.97℃；全模态常驻 10 分钟（3.9）：15.387–15.388 GB / 7.58–7.83 W / 31.36→32.23℃，无显存增长
+  - 已同步 `事实核查规约.md` 环境基线表（2026-12-24）
 
 ### 阶段 4：流水线切换
 - [ ] `config.py` 新增 llama.cpp 服务配置（URL/端口、GGUF 路径、启动脚本路径），引擎枚举新增 `llamacpp`

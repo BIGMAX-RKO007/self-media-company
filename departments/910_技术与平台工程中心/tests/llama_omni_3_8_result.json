@@ -1,0 +1,111 @@
+{
+  "no_restart": true,
+  "rounds": [
+    {
+      "name": "A_repeat_omni_init",
+      "output_dir": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_8\\round_A",
+      "omni_init": {
+        "success": true,
+        "media_type": 2,
+        "use_tts": true,
+        "voice_audio_used": false,
+        "kv_cache_length": 0
+      },
+      "update_session_config": {
+        "success": true,
+        "message": "Session config updated",
+        "media_type": 2,
+        "duplex_mode": false,
+        "highImage": false,
+        "highRefresh": false,
+        "sliding_window": {
+          "mode": "off",
+          "high_water_tokens": 4000,
+          "low_water_tokens": 3500
+        },
+        "sampling": {
+          "listen_prob_scale": 1.0,
+          "force_listen_count": 3,
+          "max_new_speak_tokens_per_chunk": 26,
+          "tts_temperature": 0.800000011920929
+        },
+        "kv_cache_length": 0
+      },
+      "decode_seconds": 0.89,
+      "sse_events": 3,
+      "text": "This simple drawing shows a red house, green field, and tree under blue sky with yellow sun.",
+      "health_after": 200
+    },
+    {
+      "name": "B_session_1",
+      "output_dir": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_8\\round_B1",
+      "omni_init": {
+        "success": true,
+        "media_type": 2,
+        "use_tts": true,
+        "voice_audio_used": false,
+        "kv_cache_length": 0
+      },
+      "update_session_config": {
+        "success": true,
+        "message": "Session config updated",
+        "media_type": 2,
+        "duplex_mode": false,
+        "highImage": false,
+        "highRefresh": false,
+        "sliding_window": {
+          "mode": "off",
+          "high_water_tokens": 4000,
+          "low_water_tokens": 3500
+        },
+        "sampling": {
+          "listen_prob_scale": 1.0,
+          "force_listen_count": 3,
+          "max_new_speak_tokens_per_chunk": 26,
+          "tts_temperature": 0.800000011920929
+        },
+        "kv_cache_length": 0
+      },
+      "decode_seconds": 0.25,
+      "sse_events": 2,
+      "text": "The house in the image is red.",
+      "health_after": 200
+    },
+    {
+      "name": "B_session_2",
+      "output_dir": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_8\\round_B2",
+      "omni_init": {
+        "success": true,
+        "media_type": 2,
+        "use_tts": true,
+        "voice_audio_used": false,
+        "kv_cache_length": 0
+      },
+      "update_session_config": {
+        "success": true,
+        "message": "Session config updated",
+        "media_type": 2,
+        "duplex_mode": false,
+        "highImage": false,
+        "highRefresh": false,
+        "sliding_window": {
+          "mode": "off",
+          "high_water_tokens": 4000,
+          "low_water_tokens": 3500
+        },
+        "sampling": {
+          "listen_prob_scale": 1.0,
+          "force_listen_count": 3,
+          "max_new_speak_tokens_per_chunk": 26,
+          "tts_temperature": 0.800000011920929
+        },
+        "kv_cache_length": 0
+      },
+      "decode_seconds": 2.19,
+      "sse_events": 3,
+      "text": "Yes, there's a bright yellow sun shining in the sky.",
+      "health_after": 200
+    }
+  ],
+  "all_ok": true
+}

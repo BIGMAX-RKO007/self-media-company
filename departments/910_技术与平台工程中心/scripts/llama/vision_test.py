@@ -68,6 +68,7 @@ def ask(base_url: str, image_path: str, prompt: str, timeout: float = 300) -> di
         "temperature": 0.2,
         "stream": False,
         "max_tokens": 512,
+        "cache_prompt": False,
         "chat_template_kwargs": {"enable_thinking": False},
     }
     req = urllib.request.Request(base_url + "/v1/chat/completions",

@@ -1,0 +1,110 @@
+{
+  "fixtures": {
+    "audio": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\silence_1s.wav",
+    "image": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\scene_house.png"
+  },
+  "steps": {
+    "omni_init": {
+      "success": true,
+      "media_type": 2,
+      "use_tts": true,
+      "voice_audio_used": false,
+      "kv_cache_length": 0
+    },
+    "update_session_config": {
+      "success": true,
+      "message": "Session config updated",
+      "media_type": 2,
+      "duplex_mode": false,
+      "highImage": false,
+      "highRefresh": false,
+      "sliding_window": {
+        "mode": "off",
+        "high_water_tokens": 4000,
+        "low_water_tokens": 3500
+      },
+      "sampling": {
+        "listen_prob_scale": 1.0,
+        "force_listen_count": 3,
+        "max_new_speak_tokens_per_chunk": 26,
+        "tts_temperature": 0.800000011920929
+      },
+      "kv_cache_length": 0
+    }
+  },
+  "decode_seconds": 5.52,
+  "decoded_text": "It is a simple image showing that there's sky, ground, some green trees, a house, and the sun. The color of this picture uses red, blue, yellow and other colors. There are three white squares on one side of it which appear to be windows. I see a circle in front as well. The image looks like an animation or cartoon style.",
+  "sse_event_count": 10,
+  "health_after": 200,
+  "tts_wav_count": 17,
+  "tts_wavs": [
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_0.wav",
+      "bytes": 40364
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_1.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_10.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_11.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_12.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_13.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_14.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_15.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_16.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_2.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_3.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_4.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_5.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_6.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_7.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_8.wav",
+      "bytes": 48044
+    },
+    {
+      "path": "C:\\Users\\FX\\AppData\\Local\\Temp\\opencode\\test_3_6\\output\\round_000\\tts_wav\\wav_9.wav",
+      "bytes": 48044
+    }
+  ]
+}

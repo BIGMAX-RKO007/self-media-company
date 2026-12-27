@@ -1,0 +1,121 @@
+{
+  "expected_pid": 24068,
+  "no_restart": true,
+  "duration_minutes": 10,
+  "samples": [
+    {
+      "sample": 0,
+      "minute": 0,
+      "timestamp": "2026-12-24 10:31:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15387.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.8,
+        "temperature_c": 31.36,
+        "gpu_util_pct": 2.0
+      }
+    },
+    {
+      "sample": 1,
+      "minute": 2,
+      "timestamp": "2026-12-24 10:33:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15388.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.68,
+        "temperature_c": 31.55,
+        "gpu_util_pct": 2.0
+      }
+    },
+    {
+      "sample": 2,
+      "minute": 4,
+      "timestamp": "2026-12-24 10:35:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15388.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.83,
+        "temperature_c": 31.77,
+        "gpu_util_pct": 2.0
+      }
+    },
+    {
+      "sample": 3,
+      "minute": 6,
+      "timestamp": "2026-12-24 10:37:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15388.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.58,
+        "temperature_c": 31.93,
+        "gpu_util_pct": 2.0
+      }
+    },
+    {
+      "sample": 4,
+      "minute": 8,
+      "timestamp": "2026-12-24 10:39:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15388.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.76,
+        "temperature_c": 32.15,
+        "gpu_util_pct": 2.0
+      }
+    },
+    {
+      "sample": 5,
+      "minute": 10,
+      "timestamp": "2026-12-24 10:41:38",
+      "pid_alive": true,
+      "health": {
+        "status_code": 200,
+        "body": "{\"status\":\"ok\",\"engine\":\"comni\"}"
+      },
+      "gpu": {
+        "memory_used_mib": 15388.0,
+        "memory_total_mib": 16311.0,
+        "power_w": 7.69,
+        "temperature_c": 32.23,
+        "gpu_util_pct": 2.0
+      }
+    }
+  ],
+  "summary": {
+    "power_min_w": 7.58,
+    "power_max_w": 7.83,
+    "temp_min_c": 31.36,
+    "temp_max_c": 32.23,
+    "memory_min_mib": 15387.0,
+    "memory_max_mib": 15388.0,
+    "memory_delta_mib": 1.0,
+    "all_health_200": true,
+    "all_pid_alive": true
+  },
+  "pass": true
+}
